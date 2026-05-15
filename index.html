@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>نادي الخيل | Al Khail Club</title>
+    <!-- Preconnect to domains for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Montserrat:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            DEFAULT: '#0A0A0A',
+                            100: '#111111',
+                            200: '#1A1A1A',
+                            300: '#222222',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#E6C762',
+                            dark: '#AA882E'
+                        },
+                        muted: '#888888'
+                    },
+                    fontFamily: {
+                        arabic: ['Tajawal', 'sans-serif'],
+                        english: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Global Safety Rules */
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #0A0A0A;
+            color: #FFFFFF;
+        }
+        html[lang="en"] body {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Safe text wrapping */
+        .word-wrap-safe {
+            overflow-wrap: anywhere;
+            word-wrap: break-word;
+            word-break: break-word;
+            hyphens: auto;
+        }
+
+        /* Fluid Typography */
+        .fluid-heading {
+            font-size: clamp(2.5rem, 8vw, 7.5rem);
+            line-height: 1.1;
+        }
+        .fluid-subheading {
+            font-size: clamp(2rem, 5vw, 4.5rem);
+            line-height: 1.2;
+        }
+        
+        /* Section Spacing */
+        .section-spacing {
+            padding-top: clamp(80px, 10vw, 180px);
+            padding-bottom: clamp(80px, 10vw, 180px);
+        }
+
+        /* Easing Variables */
+        :root {
+            --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Reduced Motion Fallback */
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Advanced Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s var(--ease-cinematic), transform 1.2s var(--ease-cinematic);
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (min-width: 768px) {
+            .reveal-delay-1 { transition-delay: 150ms; }
+            .reveal-delay-2 { transition-delay: 300ms; }
+            .reveal-delay-3 { transition-delay: 450ms; }
+        }
+
+        .reveal-zoom {
+            opacity: 0;
+            transform: scale(0.95) translateY(30px);
+            transition: all 1.2s var(--ease-cinematic);
+            will-change: opacity, transform;
+        }
+        .reveal-zoom.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .reveal-wipe {
+            clip-path: inset(100% 0 0 0);
+            transition: clip-path 1.5s var(--ease-cinematic);
+            will-change: clip-path;
+        }
+        .reveal-wipe.active {
+            clip-path: inset(0 0 0 0);
+        }
+
+        /* Hero Text Clip Animation */
+        .clip-text {
+            clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: clip-path 1.2s var(--ease-cinematic), transform 1.2s var(--ease-cinematic), opacity 1.2s var(--ease-cinematic);
+            will-change: clip-path, transform, opacity;
+        }
+        .clip-text.active {
+            clip-path: polygon(0 -20%, 100% -20%, 100% 120%, 0 120%);
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cinematic Hero Background Pan */
+        @keyframes cinematicPan {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.05) translate(-1%, 1%); }
+            100% { transform: scale(1.1) translate(1%, -1%); }
+        }
+        @media (min-width: 768px) {
+            .hero-bg {
+                animation: cinematicPan 40s ease-in-out infinite alternate;
+                will-change: transform;
+            }
+        }
+
+        /* Floating Decoratives (Desktop only for performance) */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        @media (min-width: 1024px) {
+            .animate-float { animation: float 10s ease-in-out infinite; }
+            .animate-float-slow { animation: float 15s ease-in-out infinite reverse; }
+        }
+
+        /* Magnetic Button Base */
+        .magnetic-wrap {
+            display: inline-block;
+            width: 100%;
+        }
+        @media (min-width: 768px) {
+            .magnetic-wrap { width: auto; }
+            .magnetic-btn {
+                transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+                will-change: transform;
+            }
+            .magnetic-wrap:not(:hover) .magnetic-btn {
+                transform: translate(0,0) !important;
+            }
+        }
+
+        /* Mobile Menu */
+        #mobile-menu {
+            backdrop-filter: blur(20px);
+            background-color: rgba(10, 10, 10, 0.98);
+        }
+        .mobile-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s var(--ease-cinematic);
+        }
+        #mobile-menu:not(.-translate-y-full) .mobile-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cinematic Media Cards */
+        .card-cinematic {
+            transition: transform 0.8s var(--ease-cinematic), box-shadow 0.8s var(--ease-cinematic), border-color 0.8s var(--ease-cinematic);
+        }
+        @media (min-width: 1024px) {
+            .card-cinematic:hover {
+                transform: translateY(-15px) scale(1.02);
+                box-shadow: 0 40px 80px rgba(0,0,0, 0.8);
+                border-color: rgba(212, 175, 55, 0.3);
+                z-index: 30;
+            }
+        }
+        .card-cinematic .service-overlay {
+            background: linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,0.5) 60%, transparent 100%);
+            transition: all 0.8s var(--ease-cinematic);
+        }
+        @media (min-width: 1024px) {
+            .card-cinematic:hover .service-overlay {
+                background: linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,0.8) 60%, rgba(212,175,55,0.1) 100%);
+            }
+        }
+        .card-cinematic img {
+            transition: transform 1.5s var(--ease-cinematic), filter 1s var(--ease-cinematic);
+            will-change: transform;
+            filter: grayscale(20%) brightness(0.85);
+            aspect-ratio: 3/4;
+            object-fit: cover;
+        }
+        @media (min-width: 1024px) {
+            .card-cinematic:hover img {
+                transform: scale(1.1);
+                filter: grayscale(0%) brightness(1);
+            }
+            .card-cinematic .service-content {
+                transition: transform 0.8s var(--ease-cinematic);
+                will-change: transform;
+            }
+            .card-cinematic:hover .service-content {
+                transform: translateY(-10px);
+            }
+        }
+        .service-arrow {
+            transform: translateX(0);
+            transition: transform 0.5s var(--ease-cinematic);
+            color: #D4AF37;
+        }
+        @media (min-width: 1024px) {
+            html[dir="rtl"] .card-cinematic:hover .service-arrow { transform: translateX(-15px); }
+            html[dir="ltr"] .card-cinematic:hover .service-arrow { transform: translateX(15px); }
+        }
+
+        /* Gallery Hover */
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.3);
+            opacity: 0;
+            transition: opacity 0.6s var(--ease-cinematic);
+        }
+        @media (min-width: 1024px) {
+            .gallery-item:hover::after { opacity: 1; }
+            .gallery-item img {
+                transition: transform 1.5s var(--ease-cinematic), filter 1s ease;
+                filter: grayscale(30%) brightness(0.8);
+            }
+            .gallery-item:hover img {
+                transform: scale(1.08);
+                filter: grayscale(0%) brightness(1.1);
+            }
+        }
+        .gallery-icon {
+            transform: scale(0.5);
+            transition: transform 0.6s var(--ease-cinematic), opacity 0.6s var(--ease-cinematic);
+            color: #D4AF37;
+        }
+        @media (min-width: 1024px) {
+            .gallery-item:hover .gallery-icon { transform: scale(1); }
+        }
+        
+        /* Stats & Affiliated Cards */
+        .stat-card {
+            transition: all 0.8s var(--ease-cinematic);
+            background: rgba(17, 17, 17, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .card-3d {
+            transition: all 0.8s var(--ease-cinematic);
+            background: #111111;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        @media (min-width: 1024px) {
+            .stat-card:hover, .card-3d:hover {
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+                transform: translateY(-8px);
+                border-color: rgba(212, 175, 55, 0.3);
+            }
+        }
+
+        /* Lightbox Blur */
+        #lightbox {
+            backdrop-filter: blur(20px);
+            background: rgba(5, 5, 5, 0.98);
+        }
+
+        /* Buttons */
+        .btn-cinematic {
+            position: relative;
+            overflow: hidden;
+            background: #D4AF37;
+            color: #000;
+        }
+        @media (min-width: 1024px) {
+            .btn-cinematic::after {
+                content: '';
+                position: absolute;
+                top: 0; left: -100%; width: 100%; height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+                transition: left 0.6s var(--ease-cinematic);
+            }
+            .btn-cinematic:hover::after { left: 100%; }
+            .btn-cinematic:hover {
+                background: #FFF;
+                box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+            }
+        }
+        .btn-outline {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #FFF;
+            backdrop-filter: blur(5px);
+        }
+        @media (min-width: 1024px) {
+            .btn-outline:hover {
+                border-color: #FFF;
+                background: rgba(255,255,255,0.1);
+            }
+        }
+
+        /* Toast */
+        .toast-enter {
+            transform: translateY(100px) scale(0.9);
+            opacity: 0;
+            transition: all 0.5s var(--ease-cinematic);
+        }
+        .toast-active {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-black word-wrap-safe">
+
+    <!-- Header -->
+    <header id="header" class="fixed w-full top-0 z-50 transition-all duration-500 py-6 border-b border-white/5 ease-out">
+        <div class="container mx-auto px-6 flex items-center justify-between">
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" aria-label="Open Menu" class="lg:hidden text-white hover:text-gold transition-colors duration-300 w-10 h-10 flex items-center justify-center">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+
+            <!-- Nav (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-8 rtl:gap-8 ltr:gap-8" id="main-nav">
+                <div class="magnetic-wrap w-auto">
+                    <a href="#" class="magnetic-btn block text-muted hover:text-white transition-colors duration-300 text-xs xl:text-sm tracking-widest uppercase font-medium whitespace-nowrap" data-ar="خدمات التدريب" data-en="Training Services">خدمات التدريب</a>
+                </div>
+                <div class="magnetic-wrap w-auto">
+                    <a href="#" class="magnetic-btn block text-muted hover:text-white transition-colors duration-300 text-xs xl:text-sm tracking-widest uppercase font-medium whitespace-nowrap" data-ar="خدمات الإيواء" data-en="Boarding Services">خدمات الإيواء</a>
+                </div>
+                <div class="magnetic-wrap w-auto">
+                    <a href="#" class="magnetic-btn block text-muted hover:text-white transition-colors duration-300 text-xs xl:text-sm tracking-widest uppercase font-medium whitespace-nowrap" data-ar="خدمات ترفيهية" data-en="Entertainment">خدمات ترفيهية</a>
+                </div>
+                <div class="magnetic-wrap w-auto">
+                    <a href="#" class="magnetic-btn block text-muted hover:text-white transition-colors duration-300 text-xs xl:text-sm tracking-widest uppercase font-medium whitespace-nowrap" data-ar="خدمات الشركات" data-en="Corporate Services">خدمات الشركات</a>
+                </div>
+            </nav>
+
+            <!-- Logo Center -->
+            <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center w-max">
+                <a href="#" class="inline-block group">
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-[0.2em] uppercase transition-colors duration-500 drop-shadow-md lg:group-hover:text-gold" data-ar="الخيل" data-en="AL KHAIL">الخيل</h1>
+                    <div class="text-gold text-[8px] md:text-[10px] tracking-[0.3em] uppercase mt-1 opacity-90 lg:group-hover:opacity-100 transition-opacity duration-500" data-ar="نادي الفروسية" data-en="Equestrian Club">نادي الفروسية</div>
+                </a>
+            </div>
+
+            <!-- Lang Switch & Actions -->
+            <div class="flex items-center gap-4">
+                <div class="magnetic-wrap w-auto">
+                    <button id="lang-toggle" aria-label="Toggle Language" class="magnetic-btn text-muted hover:text-white transition-colors duration-300 text-sm font-bold tracking-widest flex items-center gap-2 group p-2">
+                        <i class="fas fa-globe text-muted lg:group-hover:text-gold transition-colors duration-300"></i>
+                        <span>EN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Modal -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] flex flex-col justify-center items-center transform -translate-y-full transition-transform duration-700 ease-in-out">
+        <button id="close-menu-btn" aria-label="Close Menu" class="absolute top-6 right-6 text-white hover:text-gold text-4xl p-2 transition-colors duration-300">
+            <i class="fas fa-times"></i>
+        </button>
+        <nav class="flex flex-col space-y-10 text-center text-3xl font-bold w-full px-6">
+            <a href="#" class="mobile-item mobile-delay-1 text-white hover:text-gold transition-colors duration-300 word-wrap-safe break-words" data-ar="خدمات التدريب" data-en="Training Services">خدمات التدريب</a>
+            <a href="#" class="mobile-item mobile-delay-2 text-white hover:text-gold transition-colors duration-300 word-wrap-safe break-words" data-ar="خدمات الإيواء" data-en="Boarding Services">خدمات الإيواء</a>
+            <a href="#" class="mobile-item mobile-delay-3 text-white hover:text-gold transition-colors duration-300 word-wrap-safe break-words" data-ar="خدمات ترفيهية" data-en="Entertainment">خدمات ترفيهية</a>
+            <a href="#" class="mobile-item mobile-delay-4 text-white hover:text-gold transition-colors duration-300 word-wrap-safe break-words" data-ar="خدمات الشركات" data-en="Corporate Services">خدمات الشركات</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[100vh] flex items-center justify-center overflow-hidden bg-dark pt-20 pb-12">
+        <!-- Floating Decoratives (Desktop) -->
+        <div class="hidden lg:block absolute top-1/4 left-10 w-40 h-40 border border-gold/10 rounded-full animate-float pointer-events-none"></div>
+        <div class="hidden lg:block absolute bottom-1/4 right-20 w-80 h-80 bg-gold/5 rounded-full blur-[100px] animate-float-slow pointer-events-none"></div>
+        
+        <!-- Background -->
+        <div class="absolute inset-0 w-full h-full bg-black">
+            <img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&q=80&w=2000" alt="Hero Horse" class="w-full h-full object-cover hero-bg opacity-50" fetchpriority="high">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-dark/70 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-6 w-full max-w-6xl mx-auto">
+            <h2 class="text-gold text-xs md:text-sm tracking-[0.4em] uppercase mb-6 clip-text font-bold" data-ar="أصالة، فخامة، شغف" data-en="HERITAGE, LUXURY, PASSION">أصالة، فخامة، شغف</h2>
+            <h1 class="fluid-heading text-white font-extrabold mb-8 clip-text reveal-delay-1 drop-shadow-2xl word-wrap-safe" data-ar="تجربة فروسية<br>لا تُنسى" data-en="An Unforgettable<br>Equestrian Experience">تجربة فروسية<br>لا تُنسى</h1>
+            <p class="text-gray-300 text-base md:text-xl max-w-2xl mx-auto mb-12 clip-text reveal-delay-2 font-light leading-relaxed word-wrap-safe" data-ar="نقدم أرقى مستويات التدريب والإيواء في بيئة سينمائية فاخرة تلبي تطلعات عشاق الخيل." data-en="Providing the highest levels of training and boarding in a luxury cinematic environment that meets the aspirations of horse lovers.">نقدم أرقى مستويات التدريب والإيواء في بيئة سينمائية فاخرة تلبي تطلعات عشاق الخيل.</p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6 clip-text reveal-delay-3 w-full sm:w-auto">
+                <div class="magnetic-wrap w-full sm:w-auto">
+                    <button class="magnetic-btn btn-cinematic px-8 py-4 md:px-12 md:py-5 w-full uppercase tracking-widest text-xs md:text-sm transition-all duration-500 font-bold rounded-sm" data-ar="احجز تجربتك" data-en="Book Your Experience">احجز تجربتك</button>
+                </div>
+                <div class="magnetic-wrap w-full sm:w-auto">
+                    <button class="magnetic-btn btn-outline px-8 py-4 md:px-12 md:py-5 w-full uppercase tracking-widest text-xs md:text-sm transition-all duration-500 font-bold rounded-sm" data-ar="استكشف النادي" data-en="Explore Club">استكشف النادي</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce reveal reveal-delay-3 opacity-50 hidden md:block">
+            <div class="w-[1px] h-16 bg-gradient-to-b from-gold via-gold to-transparent mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- Stats Section (Floating) -->
+    <section class="relative z-20 -mt-16 md:-mt-24 container mx-auto px-4 md:px-6">
+        <div class="rounded-2xl p-8 md:p-12 flex flex-col md:flex-row justify-around items-center gap-8 md:gap-10 stat-card reveal-zoom">
+            <div class="text-center group w-full md:w-1/3">
+                <div class="text-5xl md:text-6xl font-extrabold text-gold mb-3 lg:group-hover:text-white transition-colors duration-500"><span class="counter" data-target="1500">0</span>+</div>
+                <div class="text-white uppercase tracking-[0.15em] text-[10px] md:text-xs font-bold opacity-70 word-wrap-safe" data-ar="عميل متميز" data-en="Premium Clients">عميل متميز</div>
+            </div>
+            <div class="w-full h-px md:w-px md:h-20 bg-gradient-to-r md:bg-gradient-to-b from-transparent via-white/10 to-transparent"></div>
+            <div class="text-center group w-full md:w-1/3">
+                <div class="text-5xl md:text-6xl font-extrabold text-gold mb-3 lg:group-hover:text-white transition-colors duration-500"><span class="counter" data-target="320">0</span>+</div>
+                <div class="text-white uppercase tracking-[0.15em] text-[10px] md:text-xs font-bold opacity-70 word-wrap-safe" data-ar="فعالية سنوية" data-en="Annual Events">فعالية سنوية</div>
+            </div>
+            <div class="w-full h-px md:w-px md:h-20 bg-gradient-to-r md:bg-gradient-to-b from-transparent via-white/10 to-transparent"></div>
+            <div class="text-center group w-full md:w-1/3">
+                <div class="text-5xl md:text-6xl font-extrabold text-gold mb-3 lg:group-hover:text-white transition-colors duration-500"><span class="counter" data-target="850">0</span>+</div>
+                <div class="text-white uppercase tracking-[0.15em] text-[10px] md:text-xs font-bold opacity-70 word-wrap-safe" data-ar="عضوية نشطة" data-en="Active Memberships">عضوية نشطة</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-spacing bg-dark overflow-hidden relative">
+        <div class="hidden lg:block absolute top-0 right-0 w-1/2 h-full bg-dark-200/20 -skew-x-12 transform origin-top pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
+                <div class="w-full lg:w-1/2 reveal-wipe">
+                    <div class="relative group mx-auto max-w-[500px] lg:max-w-none">
+                        <img src="https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&q=80&w=1000" alt="About Us" loading="lazy" decoding="async" class="w-full h-[400px] md:h-[600px] object-cover rounded-xl shadow-[0_20px_40px_rgba(0,0,0,0.8)] lg:transition-transform lg:duration-[2000ms] lg:group-hover:scale-[1.02] filter brightness-75 lg:group-hover:brightness-100">
+                        <div class="hidden lg:block absolute -bottom-10 -right-10 w-64 h-64 bg-gold/10 rounded-full blur-[80px] -z-10 transition-transform duration-[2000ms] group-hover:scale-125"></div>
+                        <div class="hidden lg:block absolute -inset-4 border border-white/5 rounded-xl -z-20 transition-all duration-1000 group-hover:-inset-6 group-hover:border-gold/20"></div>
+                    </div>
+                </div>
+                <div class="w-full lg:w-1/2 reveal reveal-delay-1 text-center lg:text-start">
+                    <h4 class="text-gold uppercase tracking-[0.2em] text-xs md:text-sm font-bold mb-6 flex items-center justify-center lg:justify-start gap-4" data-ar="تاريخنا" data-en="OUR HISTORY">
+                        <span class="w-12 h-[1px] bg-gold"></span>
+                        <span data-ar="تاريخنا" data-en="OUR HISTORY">تاريخنا</span>
+                        <span class="w-12 h-[1px] bg-gold lg:hidden"></span>
+                    </h4>
+                    <h2 class="fluid-subheading font-extrabold text-white mb-8 word-wrap-safe" data-ar="نبذة عنا" data-en="About Us">نبذة عنا</h2>
+                    <p class="text-gray-400 text-base md:text-lg leading-relaxed mb-6 font-light word-wrap-safe" data-ar="نادي الخيل للفروسية ليس مجرد مكان لركوب الخيل، بل هو مجتمع متكامل يجمع عشاق الفروسية في بيئة سينمائية راقية. تأسس النادي لتقديم أعلى مستويات العناية بالخيل والفرسان على حد سواء." data-en="Al Khail Equestrian Club is not just a place to ride horses, it is an integrated community that brings together equestrian enthusiasts in a refined cinematic environment. The club was founded to provide the highest levels of care.">نادي الخيل للفروسية ليس مجرد مكان لركوب الخيل، بل هو مجتمع متكامل يجمع عشاق الفروسية في بيئة سينمائية راقية. تأسس النادي لتقديم أعلى مستويات العناية بالخيل والفرسان على حد سواء.</p>
+                    <p class="text-gray-400 text-base md:text-lg leading-relaxed mb-10 font-light word-wrap-safe" data-ar="نضم نخبة من المدربين المحترفين ومرافق عالمية المستوى لضمان تجربة آمنة وممتعة لجميع الأعمار والمستويات." data-en="We feature elite professional trainers and world-class facilities to ensure a safe and enjoyable experience for all ages and skill levels.">نضم نخبة من المدربين المحترفين ومرافق عالمية المستوى لضمان تجربة آمنة وممتعة لجميع الأعمار والمستويات.</p>
+                    <div class="magnetic-wrap w-auto inline-block">
+                        <button class="magnetic-btn border-b border-gold text-white uppercase tracking-widest text-xs md:text-sm font-bold pb-2 hover:text-gold transition-colors duration-300 inline-flex items-center gap-3 group" data-ar="اقرأ المزيد" data-en="Read More">
+                            <span data-ar="اقرأ المزيد" data-en="Read More">اقرأ المزيد</span>
+                            <i class="fas fa-arrow-left text-gold rtl:fa-arrow-right rtl:hidden lg:group-hover:translate-x-3 transition-transform duration-300"></i>
+                            <i class="fas fa-arrow-left text-gold ltr:hidden lg:group-hover:-translate-x-3 transition-transform duration-300"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section-spacing bg-dark-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 md:mb-20 reveal">
+                <h4 class="text-gold uppercase tracking-[0.2em] text-xs md:text-sm font-bold mb-4" data-ar="ما نقدمه" data-en="WHAT WE OFFER">ما نقدمه</h4>
+                <h2 class="fluid-subheading font-extrabold text-white mb-6 word-wrap-safe" data-ar="خدماتنا المميزة" data-en="Our Services">خدماتنا المميزة</h2>
+                <div class="w-16 md:w-20 h-[2px] bg-gold mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <!-- Service 1 -->
+                <div class="relative h-[450px] md:h-[550px] overflow-hidden group card-cinematic cursor-pointer reveal rounded-xl border border-white/5">
+                    <img src="https://images.unsplash.com/photo-1534068590799-09895a709fe6?auto=format&fit=crop&q=80&w=800" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=800&q=80'" alt="Training" loading="lazy" decoding="async" class="w-full h-full object-cover block">
+                    <div class="absolute inset-0 service-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-white service-content">
+                        <h3 class="text-2xl md:text-3xl font-bold mb-3 md:mb-4 word-wrap-safe" data-ar="التدريب" data-en="Training">التدريب</h3>
+                        <p class="text-gray-300 text-xs md:text-sm leading-relaxed lg:opacity-0 lg:group-hover:opacity-100 lg:transition-opacity lg:duration-500 lg:h-0 lg:group-hover:h-auto overflow-hidden word-wrap-safe" data-ar="برامج تدريبية متقدمة تناسب كافة المستويات." data-en="Advanced training programs suitable for all levels.">برامج تدريبية متقدمة تناسب كافة المستويات.</p>
+                        <div class="flex items-center justify-between mt-4 md:mt-6 text-gold lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-[10px] md:text-xs tracking-[0.15em] uppercase font-bold" data-ar="اكتشف المزيد" data-en="Discover">اكتشف المزيد</span>
+                            <i class="fas fa-long-arrow-alt-left rtl:fa-long-arrow-alt-right rtl:hidden service-arrow"></i>
+                            <i class="fas fa-long-arrow-alt-left ltr:hidden service-arrow"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="relative h-[450px] md:h-[550px] overflow-hidden group card-cinematic cursor-pointer reveal reveal-delay-1 rounded-xl border border-white/5">
+                    <img src="https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?auto=format&fit=crop&q=80&w=800" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=800&q=80'" alt="Boarding" loading="lazy" decoding="async" class="w-full h-full object-cover block">
+                    <div class="absolute inset-0 service-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-white service-content">
+                        <h3 class="text-2xl md:text-3xl font-bold mb-3 md:mb-4 word-wrap-safe" data-ar="الإيواء" data-en="Boarding">الإيواء</h3>
+                        <p class="text-gray-300 text-xs md:text-sm leading-relaxed lg:opacity-0 lg:group-hover:opacity-100 lg:transition-opacity lg:duration-500 lg:h-0 lg:group-hover:h-auto overflow-hidden word-wrap-safe" data-ar="رعاية فائقة وإيواء فاخر لخيلك." data-en="Exceptional care and luxury boarding for your horse.">رعاية فائقة وإيواء فاخر لخيلك.</p>
+                        <div class="flex items-center justify-between mt-4 md:mt-6 text-gold lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-[10px] md:text-xs tracking-[0.15em] uppercase font-bold" data-ar="اكتشف المزيد" data-en="Discover">اكتشف المزيد</span>
+                            <i class="fas fa-long-arrow-alt-left rtl:fa-long-arrow-alt-right rtl:hidden service-arrow"></i>
+                            <i class="fas fa-long-arrow-alt-left ltr:hidden service-arrow"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="relative h-[450px] md:h-[550px] overflow-hidden group card-cinematic cursor-pointer reveal reveal-delay-2 rounded-xl border border-white/5">
+                    <img src="https://images.unsplash.com/photo-1598000424555-46a482d8c3bd?auto=format&fit=crop&q=80&w=800" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=800&q=80'" alt="Entertainment" loading="lazy" decoding="async" class="w-full h-full object-cover block">
+                    <div class="absolute inset-0 service-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-white service-content">
+                        <h3 class="text-2xl md:text-3xl font-bold mb-3 md:mb-4 word-wrap-safe" data-ar="خدمات ترفيهية" data-en="Entertainment">خدمات ترفيهية</h3>
+                        <p class="text-gray-300 text-xs md:text-sm leading-relaxed lg:opacity-0 lg:group-hover:opacity-100 lg:transition-opacity lg:duration-500 lg:h-0 lg:group-hover:h-auto overflow-hidden word-wrap-safe" data-ar="جولات ركوب الخيل في الطبيعة الساحرة." data-en="Horseback riding tours in beautiful nature.">جولات ركوب الخيل في الطبيعة الساحرة.</p>
+                        <div class="flex items-center justify-between mt-4 md:mt-6 text-gold lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-[10px] md:text-xs tracking-[0.15em] uppercase font-bold" data-ar="اكتشف المزيد" data-en="Discover">اكتشف المزيد</span>
+                            <i class="fas fa-long-arrow-alt-left rtl:fa-long-arrow-alt-right rtl:hidden service-arrow"></i>
+                            <i class="fas fa-long-arrow-alt-left ltr:hidden service-arrow"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="relative h-[450px] md:h-[550px] overflow-hidden group card-cinematic cursor-pointer reveal reveal-delay-3 rounded-xl border border-white/5">
+                    <img src="https://images.unsplash.com/photo-1502476579899-28c0ccf26d9c?auto=format&fit=crop&q=80&w=800" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=800&q=80'" alt="Corporate" loading="lazy" decoding="async" class="w-full h-full object-cover block">
+                    <div class="absolute inset-0 service-overlay"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-white service-content">
+                        <h3 class="text-2xl md:text-3xl font-bold mb-3 md:mb-4 word-wrap-safe" data-ar="الشركات" data-en="Corporate">الشركات</h3>
+                        <p class="text-gray-300 text-xs md:text-sm leading-relaxed lg:opacity-0 lg:group-hover:opacity-100 lg:transition-opacity lg:duration-500 lg:h-0 lg:group-hover:h-auto overflow-hidden word-wrap-safe" data-ar="فعاليات حصرية وبطولات مخصصة للشركات." data-en="Exclusive events and customized tournaments for companies.">فعاليات حصرية وبطولات مخصصة للشركات.</p>
+                        <div class="flex items-center justify-between mt-4 md:mt-6 text-gold lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-[10px] md:text-xs tracking-[0.15em] uppercase font-bold" data-ar="اكتشف المزيد" data-en="Discover">اكتشف المزيد</span>
+                            <i class="fas fa-long-arrow-alt-left rtl:fa-long-arrow-alt-right rtl:hidden service-arrow"></i>
+                            <i class="fas fa-long-arrow-alt-left ltr:hidden service-arrow"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section-spacing bg-dark relative">
+        <div class="hidden lg:block absolute left-0 top-1/3 w-80 h-80 bg-gold/5 rounded-full blur-[100px] animate-float pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 md:mb-16 reveal gap-6">
+                <div class="text-center md:text-start">
+                    <h4 class="text-gold uppercase tracking-[0.2em] text-xs md:text-sm font-bold mb-4" data-ar="لحظات لا تنسى" data-en="UNFORGETTABLE MOMENTS">لحظات لا تنسى</h4>
+                    <h2 class="fluid-subheading font-extrabold text-white mb-4 word-wrap-safe" data-ar="معرض الصور" data-en="Gallery">معرض الصور</h2>
+                    <div class="w-16 md:w-20 h-[2px] bg-gold mx-auto md:mx-0"></div>
+                </div>
+                <div class="magnetic-wrap w-full md:w-auto">
+                    <button class="magnetic-btn btn-outline px-8 py-4 w-full md:w-auto uppercase tracking-widest text-xs md:text-sm transition-all duration-300 font-bold rounded-sm" data-ar="مشاهدة الكل" data-en="View All">مشاهدة الكل</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 auto-rows-[250px] md:auto-rows-[300px]">
+                <div class="gallery-item relative overflow-hidden cursor-pointer md:col-span-2 md:row-span-2 rounded-xl reveal-wipe" onclick="openLightbox('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&q=80&w=1200')">
+                    <img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&q=80&w=800" loading="lazy" decoding="async" alt="Gallery 1" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+                        <i class="fas fa-search-plus text-white text-3xl md:text-4xl opacity-0 gallery-icon"></i>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden cursor-pointer rounded-xl reveal-wipe reveal-delay-1" onclick="openLightbox('https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&q=80&w=1200')">
+                    <img src="https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&q=80&w=800" loading="lazy" decoding="async" alt="Gallery 2" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+                        <i class="fas fa-search-plus text-white text-3xl md:text-4xl opacity-0 gallery-icon"></i>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden cursor-pointer rounded-xl reveal-wipe reveal-delay-2" onclick="openLightbox('https://images.unsplash.com/photo-1534068590799-09895a709fe6?auto=format&fit=crop&q=80&w=1200')">
+                    <img src="https://images.unsplash.com/photo-1534068590799-09895a709fe6?auto=format&fit=crop&q=80&w=800" loading="lazy" decoding="async" alt="Gallery 3" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+                        <i class="fas fa-search-plus text-white text-3xl md:text-4xl opacity-0 gallery-icon"></i>
+                    </div>
+                </div>
+                <div class="gallery-item relative overflow-hidden cursor-pointer md:col-span-2 rounded-xl reveal-wipe reveal-delay-1" onclick="openLightbox('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?auto=format&fit=crop&q=80&w=800'" loading="lazy" decoding="async" alt="Gallery 4" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+                        <i class="fas fa-search-plus text-white text-3xl md:text-4xl opacity-0 gallery-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Affiliated Institutions Section -->
+    <section class="section-spacing bg-dark-100">
+        <div class="container mx-auto px-4 md:px-6 text-center">
+            <h4 class="text-gold uppercase tracking-[0.2em] text-xs md:text-sm font-bold mb-4 reveal" data-ar="شركاء النجاح" data-en="OUR PARTNERS">شركاء النجاح</h4>
+            <h2 class="fluid-subheading font-extrabold text-white mb-16 md:mb-20 reveal reveal-delay-1 word-wrap-safe" data-ar="المؤسسات التابعة" data-en="Affiliated Institutions">المؤسسات التابعة</h2>
+            
+            <div class="flex flex-wrap justify-center gap-6 md:gap-12 lg:gap-16">
+                <!-- Cards -->
+                <div class="group w-36 h-36 md:w-44 md:h-44 rounded-full flex flex-col items-center justify-center p-4 md:p-6 card-3d reveal">
+                    <i class="fas fa-heartbeat text-3xl md:text-4xl text-white mb-3 md:mb-4 lg:group-hover:text-gold lg:group-hover:scale-110 transition-all duration-500"></i>
+                    <span class="text-[10px] md:text-xs font-bold text-white text-center opacity-70 lg:group-hover:opacity-100 lg:group-hover:text-gold transition-colors duration-500 word-wrap-safe" data-ar="نور التباين" data-en="Noor Clinic">نور التباين</span>
+                </div>
+                
+                <div class="group w-36 h-36 md:w-44 md:h-44 rounded-full flex flex-col items-center justify-center p-4 md:p-6 card-3d reveal reveal-delay-1">
+                    <i class="fas fa-coffee text-3xl md:text-4xl text-white mb-3 md:mb-4 lg:group-hover:text-gold lg:group-hover:scale-110 transition-all duration-500"></i>
+                    <span class="text-[10px] md:text-xs font-bold text-white text-center opacity-70 lg:group-hover:opacity-100 lg:group-hover:text-gold transition-colors duration-500 word-wrap-safe" data-ar="كوفي رمكة" data-en="Ramkah Cafe">كوفي رمكة</span>
+                </div>
+                
+                <div class="group w-36 h-36 md:w-44 md:h-44 rounded-full flex flex-col items-center justify-center p-4 md:p-6 card-3d reveal reveal-delay-2">
+                    <i class="fas fa-spa text-3xl md:text-4xl text-white mb-3 md:mb-4 lg:group-hover:text-gold lg:group-hover:scale-110 transition-all duration-500"></i>
+                    <span class="text-[10px] md:text-xs font-bold text-white text-center opacity-70 lg:group-hover:opacity-100 lg:group-hover:text-gold transition-colors duration-500 word-wrap-safe" data-ar="بيلاتس" data-en="Pilates">بيلاتس</span>
+                </div>
+                
+                <div class="group w-36 h-36 md:w-44 md:h-44 rounded-full flex flex-col items-center justify-center p-4 md:p-6 card-3d reveal reveal-delay-3">
+                    <i class="fas fa-horse-head text-3xl md:text-4xl text-white mb-3 md:mb-4 lg:group-hover:text-gold lg:group-hover:scale-110 transition-all duration-500"></i>
+                    <span class="text-[10px] md:text-xs font-bold text-white text-center opacity-70 lg:group-hover:opacity-100 lg:group-hover:text-gold transition-colors duration-500 word-wrap-safe" data-ar="متجر رامة" data-en="Rama Store">متجر رامة</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#050505] pt-20 md:pt-32 pb-10 border-t border-gold/30 relative overflow-hidden reveal-wipe" style="transition-duration: 1.5s;">
+        <!-- Decorative bg -->
+        <div class="hidden lg:block absolute -top-40 -right-40 w-[500px] h-[500px] bg-gold/5 rounded-full blur-[100px] pointer-events-none animate-float-slow"></div>
+        <div class="hidden lg:block absolute -bottom-40 -left-40 w-[500px] h-[500px] bg-white/5 rounded-full blur-[100px] pointer-events-none animate-float"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-12 mb-16">
+                
+                <!-- Contact Form -->
+                <div class="order-3 lg:order-none reveal reveal-delay-1 w-full">
+                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-6 md:mb-8" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h3>
+                    <form id="contact-form" class="space-y-4 md:space-y-6 w-full">
+                        <div>
+                            <input type="text" placeholder="الاسم" aria-label="Name" data-ar-placeholder="الاسم" data-en-placeholder="Name" required class="w-full bg-[#111] border border-white/10 rounded-md px-4 py-3 md:px-6 md:py-4 text-white focus:outline-none focus:border-gold transition-colors duration-300 placeholder-white/40 text-sm md:text-base lang-placeholder">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="البريد الإلكتروني" aria-label="Email" data-ar-placeholder="البريد الإلكتروني" data-en-placeholder="Email" required class="w-full bg-[#111] border border-white/10 rounded-md px-4 py-3 md:px-6 md:py-4 text-white focus:outline-none focus:border-gold transition-colors duration-300 placeholder-white/40 text-sm md:text-base lang-placeholder">
+                        </div>
+                        <div>
+                            <textarea placeholder="رسالتك" aria-label="Message" data-ar-placeholder="رسالتك" data-en-placeholder="Message" rows="3" required class="w-full bg-[#111] border border-white/10 rounded-md px-4 py-3 md:px-6 md:py-4 text-white focus:outline-none focus:border-gold transition-colors duration-300 placeholder-white/40 resize-none text-sm md:text-base lang-placeholder"></textarea>
+                        </div>
+                        <div class="magnetic-wrap w-full mt-4">
+                            <button type="submit" class="magnetic-btn btn-cinematic px-6 py-4 w-full font-bold tracking-widest uppercase text-xs md:text-sm rounded-md" data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Logo Center -->
+                <div class="text-center order-1 lg:order-none flex flex-col items-center justify-center reveal">
+                    <div class="magnetic-wrap w-auto">
+                        <a href="#" class="magnetic-btn inline-block mb-6 group">
+                            <h1 class="text-5xl md:text-6xl font-extrabold text-white tracking-[0.2em] uppercase transition-colors duration-500 drop-shadow-lg lg:group-hover:text-gold" data-ar="الخيل" data-en="AL KHAIL">الخيل</h1>
+                            <div class="text-gold text-[10px] md:text-xs tracking-[0.5em] uppercase mt-3 opacity-90 lg:group-hover:opacity-100 transition-opacity duration-500" data-ar="نادي الفروسية" data-en="Equestrian Club">نادي الفروسية</div>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mt-4 md:mt-6 max-w-sm leading-relaxed text-sm md:text-base font-light word-wrap-safe" data-ar="حيث تلتقي الأصالة بالفخامة في قلب الطبيعة، لتجربة فروسية تفوق التوقعات." data-en="Where heritage meets luxury in the heart of nature, for an equestrian experience that exceeds expectations.">حيث تلتقي الأصالة بالفخامة في قلب الطبيعة، لتجربة فروسية تفوق التوقعات.</p>
+                    
+                    <!-- Social -->
+                    <div class="flex items-center gap-4 md:gap-6 mt-8 md:mt-10">
+                        <div class="magnetic-wrap w-auto"><a href="#" aria-label="Instagram" class="magnetic-btn w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#111] border border-white/10 flex items-center justify-center text-white hover:border-gold hover:text-gold transition-colors duration-300"><i class="fab fa-instagram text-lg md:text-xl"></i></a></div>
+                        <div class="magnetic-wrap w-auto"><a href="#" aria-label="Twitter" class="magnetic-btn w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#111] border border-white/10 flex items-center justify-center text-white hover:border-gold hover:text-gold transition-colors duration-300"><i class="fab fa-twitter text-lg md:text-xl"></i></a></div>
+                        <div class="magnetic-wrap w-auto"><a href="#" aria-label="Snapchat" class="magnetic-btn w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#111] border border-white/10 flex items-center justify-center text-white hover:border-gold hover:text-gold transition-colors duration-300"><i class="fab fa-snapchat-ghost text-lg md:text-xl"></i></a></div>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="order-2 lg:order-none reveal reveal-delay-2 w-full">
+                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-6 md:mb-8" data-ar="معلومات الاتصال" data-en="Contact Info">معلومات الاتصال</h3>
+                    <ul class="space-y-4 md:space-y-6 text-gray-300 text-sm md:text-base font-light">
+                        <li class="flex items-center gap-4 group">
+                            <div class="w-10 h-10 rounded-full bg-[#111] border border-white/10 flex items-center justify-center lg:group-hover:border-gold transition-colors duration-300 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-gold"></i>
+                            </div>
+                            <span class="text-gray-400 word-wrap-safe flex-1" data-ar="السعودية، الرياض، حي الفروسية" data-en="Saudi Arabia, Riyadh, Al Furusia">السعودية، الرياض، حي الفروسية</span>
+                        </li>
+                        <li class="flex items-center gap-4 group">
+                            <div class="w-10 h-10 rounded-full bg-[#111] border border-white/10 flex items-center justify-center lg:group-hover:border-gold transition-colors duration-300 flex-shrink-0">
+                                <i class="fas fa-phone-alt text-gold"></i>
+                            </div>
+                            <span class="text-gray-400 break-all" dir="ltr">+966 50 000 0000</span>
+                        </li>
+                        <li class="flex items-center gap-4 group">
+                            <div class="w-10 h-10 rounded-full bg-[#111] border border-white/10 flex items-center justify-center lg:group-hover:border-gold transition-colors duration-300 flex-shrink-0">
+                                <i class="fab fa-whatsapp text-gold"></i>
+                            </div>
+                            <span class="text-gray-400 break-all" dir="ltr">+966 50 000 0000</span>
+                        </li>
+                        <li class="flex items-center gap-4 group">
+                            <div class="w-10 h-10 rounded-full bg-[#111] border border-white/10 flex items-center justify-center lg:group-hover:border-gold transition-colors duration-300 flex-shrink-0">
+                                <i class="fas fa-envelope text-gold"></i>
+                            </div>
+                            <span class="text-gray-400 break-all">info@alkhail.com</span>
+                        </li>
+                    </ul>
+
+                    <h4 class="text-white text-xs md:text-sm font-bold mt-10 md:mt-12 mb-4 md:mb-6 tracking-[0.1em] md:tracking-[0.2em]" data-ar="طرق الدفع المعتمدة" data-en="Payment Methods">طرق الدفع المعتمدة</h4>
+                    <div class="flex items-center gap-3 md:gap-4 text-2xl md:text-3xl text-white/40 flex-wrap">
+                        <i class="fab fa-cc-visa hover:text-gold transition-colors duration-300 cursor-pointer" title="Visa"></i>
+                        <i class="fab fa-cc-mastercard hover:text-gold transition-colors duration-300 cursor-pointer" title="MasterCard"></i>
+                        <i class="fab fa-cc-apple-pay hover:text-gold transition-colors duration-300 cursor-pointer" title="Apple Pay"></i>
+                        <span class="text-xs md:text-sm font-bold border border-white/40 px-2 py-1 rounded hover:text-gold hover:border-gold transition-colors duration-300 cursor-pointer" title="Mada">mada</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center text-xs md:text-sm text-gray-500 font-light gap-4 text-center md:text-start">
+                <p class="word-wrap-safe" data-ar="&copy; 2024 نادي الخيل للفروسية. جميع الحقوق محفوظة." data-en="&copy; 2024 Al Khail Club. All rights reserved.">&copy; 2024 نادي الخيل للفروسية. جميع الحقوق محفوظة.</p>
+                <div class="flex gap-4 md:gap-6">
+                    <a href="#" class="hover:text-white transition-colors duration-300 word-wrap-safe" data-ar="الشروط" data-en="Terms">الشروط</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-white transition-colors duration-300 word-wrap-safe" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden flex items-center justify-center opacity-0 transition-opacity duration-300 ease-out" role="dialog" aria-modal="true">
+        <button id="close-lightbox" aria-label="Close image" class="absolute top-4 right-4 md:top-8 md:right-8 text-white hover:text-gold text-4xl md:text-5xl p-2 transition-transform duration-300 hover:rotate-90 z-50">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Gallery Preview" class="max-w-[95%] max-h-[90vh] object-contain transform scale-95 transition-transform duration-500 rounded-lg">
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-[#111] border border-gold/30 text-white px-6 py-4 md:px-8 md:py-5 rounded-md shadow-2xl z-[100] font-bold text-center toast-enter w-[90%] md:w-auto max-w-md" role="alert">
+        <div class="flex items-center justify-center gap-3 md:gap-4">
+            <i class="fas fa-check-circle text-xl md:text-2xl text-gold"></i>
+            <span id="toast-msg" class="text-sm md:text-base word-wrap-safe" data-ar="تم إرسال رسالتك بنجاح" data-en="Your message has been sent successfully">تم إرسال رسالتك بنجاح</span>
+        </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Language Toggle ---
+            const langToggle = document.getElementById('lang-toggle');
+            const htmlTag = document.documentElement;
+            const elementsWithTrans = document.querySelectorAll('[data-ar][data-en]');
+            const placeholdersWithTrans = document.querySelectorAll('.lang-placeholder');
+
+            let currentLang = 'ar';
+
+            function updateLanguage(lang) {
+                currentLang = lang;
+                htmlTag.setAttribute('lang', lang);
+                htmlTag.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+                
+                const langSpan = langToggle.querySelector('span');
+                if(langSpan) langSpan.textContent = lang === 'ar' ? 'EN' : 'AR';
+
+                elementsWithTrans.forEach(el => {
+                    if(el.tagName === 'H1' && el.innerHTML.includes('<br>')) {
+                        el.innerHTML = el.getAttribute(`data-${lang}`);
+                    } else if (el.innerHTML.includes('<i') && !el.classList.contains('group')) {
+                        // Skip if it contains standalone icons and isn't structured
+                    }
+                    else if(el.children.length === 0 || (el.children.length === 2 && el.tagName === 'BUTTON')) {
+                         if(el.querySelector('span') && el.querySelector('i')) {
+                             el.querySelector('span').innerHTML = el.getAttribute(`data-${lang}`);
+                         } else if (el.id === 'toast-msg') {
+                             el.innerHTML = el.getAttribute(`data-${lang}`);
+                         } else {
+                             el.innerHTML = el.getAttribute(`data-${lang}`);
+                         }
+                    } else {
+                        if(!el.querySelector('i')) {
+                            el.innerHTML = el.getAttribute(`data-${lang}`);
+                        }
+                    }
+                });
+
+                placeholdersWithTrans.forEach(input => {
+                    input.setAttribute('placeholder', input.getAttribute(`data-${lang}-placeholder`));
+                });
+            }
+
+            langToggle.addEventListener('click', () => {
+                const newLang = currentLang === 'ar' ? 'en' : 'ar';
+                updateLanguage(newLang);
+            });
+
+            // --- 2. Magnetic Buttons (Desktop Only for Performance) ---
+            const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+            if (!isTouchDevice && window.matchMedia("(min-width: 1024px)").matches) {
+                const magneticWraps = document.querySelectorAll('.magnetic-wrap');
+                magneticWraps.forEach(wrap => {
+                    const btn = wrap.querySelector('.magnetic-btn');
+                    if(!btn) return;
+                    
+                    wrap.addEventListener('mousemove', (e) => {
+                        const rect = wrap.getBoundingClientRect();
+                        const x = (e.clientX - rect.left - rect.width / 2) * 0.2; 
+                        const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
+                        btn.style.transform = `translate(${x}px, ${y}px)`;
+                    });
+                    
+                    wrap.addEventListener('mouseleave', () => {
+                        btn.style.transform = `translate(0px, 0px)`;
+                    });
+                });
+            }
+
+            // --- 3. Sticky Header (Passive Listener) ---
+            const header = document.getElementById('header');
+            let ticking = false;
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        if (window.scrollY > 50) {
+                            header.classList.add('bg-dark/95', 'backdrop-blur-md', 'py-3', 'shadow-2xl');
+                            header.classList.remove('bg-transparent', 'py-6', 'border-b', 'border-white/5');
+                        } else {
+                            header.classList.add('bg-transparent', 'py-6', 'border-b', 'border-white/5');
+                            header.classList.remove('bg-dark/95', 'backdrop-blur-md', 'py-3', 'shadow-2xl');
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            // --- 4. Mobile Menu ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('-translate-y-full');
+                document.body.style.overflow = 'hidden'; // prevent scroll
+            });
+            closeMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('-translate-y-full');
+                document.body.style.overflow = '';
+            });
+
+            // Close menu on link click
+            document.querySelectorAll('.mobile-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    mobileMenu.classList.add('-translate-y-full');
+                    document.body.style.overflow = '';
+                });
+            });
+
+            // --- 5. Scroll Reveal & Counters (Single Observer) ---
+            const revealElements = document.querySelectorAll('.reveal, .reveal-zoom, .clip-text, .reveal-wipe');
+            const counters = document.querySelectorAll('.counter');
+            let countersAnimated = false;
+
+            // Reduce threshold on mobile for better triggering
+            const isMobile = window.innerWidth < 768;
+            const observerOptions = {
+                threshold: isMobile ? 0.05 : 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        
+                        // Counter animation
+                        if (entry.target.classList.contains('stat-card') && !countersAnimated) {
+                            animateCounters();
+                            countersAnimated = true;
+                        }
+                        
+                        // Unobserve to save memory once revealed
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Respect reduced motion
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            
+            if (!prefersReducedMotion) {
+                revealElements.forEach(el => observer.observe(el));
+            } else {
+                // If reduced motion, set everything to active immediately
+                revealElements.forEach(el => el.classList.add('active'));
+                animateCounters();
+            }
+
+            function animateCounters() {
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    let current = 0;
+                    const increment = target / 60; // linear fallback for simpler devices
+
+                    const updateCounter = () => {
+                        current += (target - current) * 0.05; // ease-out
+                        if (Math.ceil(current) < target - 1) {
+                            counter.innerText = Math.ceil(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCounter();
+                });
+            }
+
+            // --- 6. Lightbox ---
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            
+            window.openLightbox = function(src) {
+                lightboxImg.src = src;
+                lightbox.classList.remove('hidden');
+                void lightbox.offsetWidth; // force reflow
+                lightbox.classList.remove('opacity-0');
+                lightboxImg.classList.remove('scale-95');
+                document.body.style.overflow = 'hidden';
+            };
+
+            function closeBox() {
+                lightbox.classList.add('opacity-0');
+                lightboxImg.classList.add('scale-95');
+                setTimeout(() => {
+                    lightbox.classList.add('hidden');
+                    document.body.style.overflow = '';
+                    lightboxImg.src = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="; // clear memory
+                }, 300); 
+            }
+
+            document.getElementById('close-lightbox').addEventListener('click', closeBox);
+            lightbox.addEventListener('click', (e) => {
+                if(e.target === lightbox) closeBox();
+            });
+
+            // --- 7. Form Submit Toast ---
+            const form = document.getElementById('contact-form');
+            const toast = document.getElementById('toast');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                toast.classList.remove('hidden');
+                void toast.offsetWidth;
+                toast.classList.add('toast-active');
+                toast.classList.remove('toast-enter');
+
+                setTimeout(() => {
+                    toast.classList.remove('toast-active');
+                    toast.classList.add('toast-enter');
+                    setTimeout(() => toast.classList.add('hidden'), 500);
+                }, 4000);
+                
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>

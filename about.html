@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotana Studios | About</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4AF37', // Gold accent
+                        dark: '#0A0A0A',
+                    },
+                    fontFamily: {
+                        sans: ['Almarai', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-[#0A0A0A] text-white overflow-x-hidden">
+    <!-- Shared Header Container -->
+    <div id="header"></div>
+    
+    <main id="main-content" class="pt-32 pb-24 px-6 lg:px-24">
+        <!-- PAGE HEADER: Consistent title and breadcrumbs -->
+        <header class="mb-20 reveal">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6">About</h1>
+            <nav class="text-gray-500 font-bold tracking-widest text-sm uppercase">
+                <a href="index.html" class="hover:text-primary transition">الرئيسية</a>
+                <span class="mx-3">/</span>
+                <span class="text-primary">About</span>
+            </nav>
+        </header>
+
+        <!-- CONTENT SECTION: Placeholder for future development -->
+        <section class="min-h-[400px] reveal">
+            <div class="bg-[#080808] border border-gray-900 rounded-3xl p-12 md:p-20 text-center">
+                <p class="text-gray-400 text-xl leading-relaxed max-w-2xl mx-auto">
+                    هذه الصفحة قيد التطوير حالياً كجزء من الهوية البصرية الجديدة لروتانا ستوديوز. سيتم إضافة المحتوى الغني والتصاميم التفاعلية في المرحلة القادمة.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared Footer Container -->
+    <div id="footer"></div>
+    
+    <!-- Scripts -->
+    <script src="js/main.js" type="module"></script>
+</body>
+</html>
