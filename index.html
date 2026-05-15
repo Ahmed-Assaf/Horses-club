@@ -69,6 +69,32 @@
             hyphens: auto;
         }
 
+        /* Hero Specific Typography */
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 8.5rem);
+            line-height: 0.95;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        html[dir="ltr"] .hero-title {
+            font-size: clamp(2.75rem, 6.5vw, 6.75rem);
+            line-height: 1.02;
+            max-width: 980px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: clamp(2.4rem, 13vw, 4.5rem);
+                line-height: 1.05;
+            }
+
+            html[dir="ltr"] .hero-title {
+                font-size: clamp(2.2rem, 11vw, 3.8rem);
+            }
+        }
+
         /* Fluid Typography */
         .fluid-heading {
             font-size: clamp(2.5rem, 8vw, 7.5rem);
@@ -88,6 +114,33 @@
         /* Easing Variables */
         :root {
             --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Custom Navbar wrapping */
+        .nav-link {
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-break: normal;
+            hyphens: auto;
+            line-height: 1.25;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        html[dir="ltr"] .nav-link {
+            letter-spacing: 0.12em;
+            font-size: 10px;
+        }
+
+        html[dir="rtl"] .nav-link {
+            letter-spacing: 0.04em;
+            font-size: 12px;
+        }
+
+        @media (min-width: 1536px) {
+            html[dir="ltr"] .nav-link { font-size: 11px; }
+            html[dir="rtl"] .nav-link { font-size: 14px; }
         }
 
         /* Reduced Motion Fallback */
@@ -362,45 +415,48 @@
 
     <!-- Header -->
     <header id="header" class="fixed w-full top-0 z-50 transition-all duration-500 py-6 border-b border-white/5 ease-out">
-        <div class="container mx-auto px-6 flex items-center justify-between">
-            <!-- Mobile Menu Toggle -->
-            <button id="mobile-menu-btn" aria-label="Open Menu" class="lg:hidden text-white hover:text-gold transition-colors duration-300 w-10 h-10 flex items-center justify-center">
-                <i class="fas fa-bars text-2xl"></i>
-            </button>
+        <div class="container mx-auto px-4 md:px-6 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+            
+            <!-- Left Column: Desktop Nav -->
+            <div class="flex items-center justify-start overflow-visible">
+                <nav class="hidden xl:flex items-center gap-2 2xl:gap-4 flex-nowrap" id="main-nav">
+                    <div class="magnetic-wrap w-auto">
+                        <a href="#" class="nav-link w-24 2xl:w-32 text-center uppercase font-bold text-muted hover:text-white transition-colors duration-300 magnetic-btn" data-ar="خدمات التدريب" data-en="Training Services">خدمات التدريب</a>
+                    </div>
+                    <div class="magnetic-wrap w-auto">
+                        <a href="#" class="nav-link w-24 2xl:w-32 text-center uppercase font-bold text-muted hover:text-white transition-colors duration-300 magnetic-btn" data-ar="خدمات الإيواء" data-en="Boarding Services">خدمات الإيواء</a>
+                    </div>
+                    <div class="magnetic-wrap w-auto">
+                        <a href="#" class="nav-link w-24 2xl:w-32 text-center uppercase font-bold text-muted hover:text-white transition-colors duration-300 magnetic-btn" data-ar="خدمات ترفيهية" data-en="Entertainment Services">خدمات ترفيهية</a>
+                    </div>
+                    <div class="magnetic-wrap w-auto">
+                        <a href="#" class="nav-link w-28 2xl:w-36 text-center uppercase font-bold text-muted hover:text-white transition-colors duration-300 magnetic-btn" data-ar="خدمات الشركات" data-en="Corporate & School Services">خدمات الشركات</a>
+                    </div>
+                </nav>
+            </div>
 
-            <!-- Nav (Desktop) -->
-            <nav class="hidden lg:flex items-center gap-8 rtl:gap-8 ltr:gap-8" id="main-nav">
-                <div class="magnetic-wrap w-auto">
-                    <a href="#" class="magnetic-btn block text-muted hover:text-white transition-colors duration-300 text-xs xl:text-sm tracking-widest uppercase font-medium whitespace-nowrap" data-ar="خدمات التدريب" data-en="Training Services">خدمات التدريب</a>
-                </div>
-                <div class="magnetic-wrap w-auto">
-                    <a href="#" class="magnetic-btn block text-muted hover:text-white transition-colors duration-300 text-xs xl:text-sm tracking-widest uppercase font-medium whitespace-nowrap" data-ar="خدمات الإيواء" data-en="Boarding Services">خدمات الإيواء</a>
-                </div>
-                <div class="magnetic-wrap w-auto">
-                    <a href="#" class="magnetic-btn block text-muted hover:text-white transition-colors duration-300 text-xs xl:text-sm tracking-widest uppercase font-medium whitespace-nowrap" data-ar="خدمات ترفيهية" data-en="Entertainment">خدمات ترفيهية</a>
-                </div>
-                <div class="magnetic-wrap w-auto">
-                    <a href="#" class="magnetic-btn block text-muted hover:text-white transition-colors duration-300 text-xs xl:text-sm tracking-widest uppercase font-medium whitespace-nowrap" data-ar="خدمات الشركات" data-en="Corporate Services">خدمات الشركات</a>
-                </div>
-            </nav>
-
-            <!-- Logo Center -->
-            <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center w-max">
+            <!-- Center Column: Logo -->
+            <div class="text-center justify-self-center flex-shrink-0">
                 <a href="#" class="inline-block group">
-                    <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-[0.2em] uppercase transition-colors duration-500 drop-shadow-md lg:group-hover:text-gold" data-ar="الخيل" data-en="AL KHAIL">الخيل</h1>
-                    <div class="text-gold text-[8px] md:text-[10px] tracking-[0.3em] uppercase mt-1 opacity-90 lg:group-hover:opacity-100 transition-opacity duration-500" data-ar="نادي الفروسية" data-en="Equestrian Club">نادي الفروسية</div>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-[0.2em] uppercase transition-colors duration-500 drop-shadow-md lg:group-hover:text-gold whitespace-nowrap" data-ar="الخيل" data-en="AL KHAIL">الخيل</h1>
+                    <div class="text-gold text-[8px] md:text-[10px] tracking-[0.3em] uppercase mt-1 opacity-90 lg:group-hover:opacity-100 transition-opacity duration-500 whitespace-nowrap" data-ar="نادي الفروسية" data-en="Equestrian Club">نادي الفروسية</div>
                 </a>
             </div>
 
-            <!-- Lang Switch & Actions -->
-            <div class="flex items-center gap-4">
+            <!-- Right Column: Lang Switch & Mobile Toggle -->
+            <div class="flex items-center justify-end gap-3 md:gap-4">
                 <div class="magnetic-wrap w-auto">
                     <button id="lang-toggle" aria-label="Toggle Language" class="magnetic-btn text-muted hover:text-white transition-colors duration-300 text-sm font-bold tracking-widest flex items-center gap-2 group p-2">
                         <i class="fas fa-globe text-muted lg:group-hover:text-gold transition-colors duration-300"></i>
                         <span>EN</span>
                     </button>
                 </div>
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Open Menu" class="xl:hidden text-white hover:text-gold transition-colors duration-300 w-10 h-10 flex items-center justify-end flex-shrink-0">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
             </div>
+            
         </div>
     </header>
 
@@ -418,7 +474,7 @@
     </div>
 
     <!-- Hero Section -->
-    <section class="relative min-h-[100vh] flex items-center justify-center overflow-hidden bg-dark pt-20 pb-12">
+    <section class="relative min-h-[100vh] flex items-center justify-center overflow-hidden bg-dark pt-28 pb-24 md:pb-32">
         <!-- Floating Decoratives (Desktop) -->
         <div class="hidden lg:block absolute top-1/4 left-10 w-40 h-40 border border-gold/10 rounded-full animate-float pointer-events-none"></div>
         <div class="hidden lg:block absolute bottom-1/4 right-20 w-80 h-80 bg-gold/5 rounded-full blur-[100px] animate-float-slow pointer-events-none"></div>
@@ -431,17 +487,17 @@
         </div>
 
         <!-- Content -->
-        <div class="relative z-10 text-center px-6 w-full max-w-6xl mx-auto">
-            <h2 class="text-gold text-xs md:text-sm tracking-[0.4em] uppercase mb-6 clip-text font-bold" data-ar="أصالة، فخامة، شغف" data-en="HERITAGE, LUXURY, PASSION">أصالة، فخامة، شغف</h2>
-            <h1 class="fluid-heading text-white font-extrabold mb-8 clip-text reveal-delay-1 drop-shadow-2xl word-wrap-safe" data-ar="تجربة فروسية<br>لا تُنسى" data-en="An Unforgettable<br>Equestrian Experience">تجربة فروسية<br>لا تُنسى</h1>
+        <div class="relative z-10 text-center px-6 w-full max-w-[1200px] mx-auto">
+            <h2 class="text-gold text-xs md:text-sm tracking-[0.4em] uppercase mb-6 clip-text font-bold word-wrap-safe" data-ar="أصالة، فخامة، شغف" data-en="HERITAGE, LUXURY, PASSION">أصالة، فخامة، شغف</h2>
+            <h1 class="hero-title text-white font-extrabold mb-8 clip-text reveal-delay-1 drop-shadow-2xl word-wrap-safe mx-auto" data-ar="تجربة فروسية<br>لا تُنسى" data-en="An Unforgettable<br>Equestrian Experience">تجربة فروسية<br>لا تُنسى</h1>
             <p class="text-gray-300 text-base md:text-xl max-w-2xl mx-auto mb-12 clip-text reveal-delay-2 font-light leading-relaxed word-wrap-safe" data-ar="نقدم أرقى مستويات التدريب والإيواء في بيئة سينمائية فاخرة تلبي تطلعات عشاق الخيل." data-en="Providing the highest levels of training and boarding in a luxury cinematic environment that meets the aspirations of horse lovers.">نقدم أرقى مستويات التدريب والإيواء في بيئة سينمائية فاخرة تلبي تطلعات عشاق الخيل.</p>
             
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6 clip-text reveal-delay-3 w-full sm:w-auto">
                 <div class="magnetic-wrap w-full sm:w-auto">
-                    <button class="magnetic-btn btn-cinematic px-8 py-4 md:px-12 md:py-5 w-full uppercase tracking-widest text-xs md:text-sm transition-all duration-500 font-bold rounded-sm" data-ar="احجز تجربتك" data-en="Book Your Experience">احجز تجربتك</button>
+                    <button class="magnetic-btn btn-cinematic px-8 py-4 md:px-12 md:py-5 w-full uppercase tracking-widest text-xs md:text-sm transition-all duration-500 font-bold rounded-sm whitespace-normal word-wrap-safe" data-ar="احجز تجربتك" data-en="Book Your Experience">احجز تجربتك</button>
                 </div>
                 <div class="magnetic-wrap w-full sm:w-auto">
-                    <button class="magnetic-btn btn-outline px-8 py-4 md:px-12 md:py-5 w-full uppercase tracking-widest text-xs md:text-sm transition-all duration-500 font-bold rounded-sm" data-ar="استكشف النادي" data-en="Explore Club">استكشف النادي</button>
+                    <button class="magnetic-btn btn-outline px-8 py-4 md:px-12 md:py-5 w-full uppercase tracking-widest text-xs md:text-sm transition-all duration-500 font-bold rounded-sm whitespace-normal word-wrap-safe" data-ar="استكشف النادي" data-en="Explore Club">استكشف النادي</button>
                 </div>
             </div>
         </div>
@@ -453,7 +509,7 @@
     </section>
 
     <!-- Stats Section (Floating) -->
-    <section class="relative z-20 -mt-16 md:-mt-24 container mx-auto px-4 md:px-6">
+    <section class="relative z-20 -mt-10 md:-mt-16 container mx-auto px-4 md:px-6">
         <div class="rounded-2xl p-8 md:p-12 flex flex-col md:flex-row justify-around items-center gap-8 md:gap-10 stat-card reveal-zoom">
             <div class="text-center group w-full md:w-1/3">
                 <div class="text-5xl md:text-6xl font-extrabold text-gold mb-3 lg:group-hover:text-white transition-colors duration-500"><span class="counter" data-target="1500">0</span>+</div>
@@ -485,8 +541,8 @@
                         <div class="hidden lg:block absolute -inset-4 border border-white/5 rounded-xl -z-20 transition-all duration-1000 group-hover:-inset-6 group-hover:border-gold/20"></div>
                     </div>
                 </div>
-                <div class="w-full lg:w-1/2 reveal reveal-delay-1 text-center lg:text-start">
-                    <h4 class="text-gold uppercase tracking-[0.2em] text-xs md:text-sm font-bold mb-6 flex items-center justify-center lg:justify-start gap-4" data-ar="تاريخنا" data-en="OUR HISTORY">
+                <div class="w-full lg:w-1/2 reveal reveal-delay-1 text-center lg:text-start text-start">
+                    <h4 class="text-gold uppercase tracking-[0.2em] text-xs md:text-sm font-bold mb-6 flex items-center justify-center lg:justify-start gap-4 word-wrap-safe" data-ar="تاريخنا" data-en="OUR HISTORY">
                         <span class="w-12 h-[1px] bg-gold"></span>
                         <span data-ar="تاريخنا" data-en="OUR HISTORY">تاريخنا</span>
                         <span class="w-12 h-[1px] bg-gold lg:hidden"></span>
@@ -495,7 +551,7 @@
                     <p class="text-gray-400 text-base md:text-lg leading-relaxed mb-6 font-light word-wrap-safe" data-ar="نادي الخيل للفروسية ليس مجرد مكان لركوب الخيل، بل هو مجتمع متكامل يجمع عشاق الفروسية في بيئة سينمائية راقية. تأسس النادي لتقديم أعلى مستويات العناية بالخيل والفرسان على حد سواء." data-en="Al Khail Equestrian Club is not just a place to ride horses, it is an integrated community that brings together equestrian enthusiasts in a refined cinematic environment. The club was founded to provide the highest levels of care.">نادي الخيل للفروسية ليس مجرد مكان لركوب الخيل، بل هو مجتمع متكامل يجمع عشاق الفروسية في بيئة سينمائية راقية. تأسس النادي لتقديم أعلى مستويات العناية بالخيل والفرسان على حد سواء.</p>
                     <p class="text-gray-400 text-base md:text-lg leading-relaxed mb-10 font-light word-wrap-safe" data-ar="نضم نخبة من المدربين المحترفين ومرافق عالمية المستوى لضمان تجربة آمنة وممتعة لجميع الأعمار والمستويات." data-en="We feature elite professional trainers and world-class facilities to ensure a safe and enjoyable experience for all ages and skill levels.">نضم نخبة من المدربين المحترفين ومرافق عالمية المستوى لضمان تجربة آمنة وممتعة لجميع الأعمار والمستويات.</p>
                     <div class="magnetic-wrap w-auto inline-block">
-                        <button class="magnetic-btn border-b border-gold text-white uppercase tracking-widest text-xs md:text-sm font-bold pb-2 hover:text-gold transition-colors duration-300 inline-flex items-center gap-3 group" data-ar="اقرأ المزيد" data-en="Read More">
+                        <button class="magnetic-btn border-b border-gold text-white uppercase tracking-widest text-xs md:text-sm font-bold pb-2 hover:text-gold transition-colors duration-300 inline-flex items-center gap-3 group word-wrap-safe" data-ar="اقرأ المزيد" data-en="Read More">
                             <span data-ar="اقرأ المزيد" data-en="Read More">اقرأ المزيد</span>
                             <i class="fas fa-arrow-left text-gold rtl:fa-arrow-right rtl:hidden lg:group-hover:translate-x-3 transition-transform duration-300"></i>
                             <i class="fas fa-arrow-left text-gold ltr:hidden lg:group-hover:-translate-x-3 transition-transform duration-300"></i>
@@ -510,7 +566,7 @@
     <section class="section-spacing bg-dark-100">
         <div class="container mx-auto px-6">
             <div class="text-center mb-16 md:mb-20 reveal">
-                <h4 class="text-gold uppercase tracking-[0.2em] text-xs md:text-sm font-bold mb-4" data-ar="ما نقدمه" data-en="WHAT WE OFFER">ما نقدمه</h4>
+                <h4 class="text-gold uppercase tracking-[0.2em] text-xs md:text-sm font-bold mb-4 word-wrap-safe" data-ar="ما نقدمه" data-en="WHAT WE OFFER">ما نقدمه</h4>
                 <h2 class="fluid-subheading font-extrabold text-white mb-6 word-wrap-safe" data-ar="خدماتنا المميزة" data-en="Our Services">خدماتنا المميزة</h2>
                 <div class="w-16 md:w-20 h-[2px] bg-gold mx-auto"></div>
             </div>
@@ -524,7 +580,7 @@
                         <h3 class="text-2xl md:text-3xl font-bold mb-3 md:mb-4 word-wrap-safe" data-ar="التدريب" data-en="Training">التدريب</h3>
                         <p class="text-gray-300 text-xs md:text-sm leading-relaxed lg:opacity-0 lg:group-hover:opacity-100 lg:transition-opacity lg:duration-500 lg:h-0 lg:group-hover:h-auto overflow-hidden word-wrap-safe" data-ar="برامج تدريبية متقدمة تناسب كافة المستويات." data-en="Advanced training programs suitable for all levels.">برامج تدريبية متقدمة تناسب كافة المستويات.</p>
                         <div class="flex items-center justify-between mt-4 md:mt-6 text-gold lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-[10px] md:text-xs tracking-[0.15em] uppercase font-bold" data-ar="اكتشف المزيد" data-en="Discover">اكتشف المزيد</span>
+                            <span class="text-[10px] md:text-xs tracking-[0.15em] uppercase font-bold word-wrap-safe" data-ar="اكتشف المزيد" data-en="Discover">اكتشف المزيد</span>
                             <i class="fas fa-long-arrow-alt-left rtl:fa-long-arrow-alt-right rtl:hidden service-arrow"></i>
                             <i class="fas fa-long-arrow-alt-left ltr:hidden service-arrow"></i>
                         </div>
@@ -539,7 +595,7 @@
                         <h3 class="text-2xl md:text-3xl font-bold mb-3 md:mb-4 word-wrap-safe" data-ar="الإيواء" data-en="Boarding">الإيواء</h3>
                         <p class="text-gray-300 text-xs md:text-sm leading-relaxed lg:opacity-0 lg:group-hover:opacity-100 lg:transition-opacity lg:duration-500 lg:h-0 lg:group-hover:h-auto overflow-hidden word-wrap-safe" data-ar="رعاية فائقة وإيواء فاخر لخيلك." data-en="Exceptional care and luxury boarding for your horse.">رعاية فائقة وإيواء فاخر لخيلك.</p>
                         <div class="flex items-center justify-between mt-4 md:mt-6 text-gold lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-[10px] md:text-xs tracking-[0.15em] uppercase font-bold" data-ar="اكتشف المزيد" data-en="Discover">اكتشف المزيد</span>
+                            <span class="text-[10px] md:text-xs tracking-[0.15em] uppercase font-bold word-wrap-safe" data-ar="اكتشف المزيد" data-en="Discover">اكتشف المزيد</span>
                             <i class="fas fa-long-arrow-alt-left rtl:fa-long-arrow-alt-right rtl:hidden service-arrow"></i>
                             <i class="fas fa-long-arrow-alt-left ltr:hidden service-arrow"></i>
                         </div>
@@ -554,7 +610,7 @@
                         <h3 class="text-2xl md:text-3xl font-bold mb-3 md:mb-4 word-wrap-safe" data-ar="خدمات ترفيهية" data-en="Entertainment">خدمات ترفيهية</h3>
                         <p class="text-gray-300 text-xs md:text-sm leading-relaxed lg:opacity-0 lg:group-hover:opacity-100 lg:transition-opacity lg:duration-500 lg:h-0 lg:group-hover:h-auto overflow-hidden word-wrap-safe" data-ar="جولات ركوب الخيل في الطبيعة الساحرة." data-en="Horseback riding tours in beautiful nature.">جولات ركوب الخيل في الطبيعة الساحرة.</p>
                         <div class="flex items-center justify-between mt-4 md:mt-6 text-gold lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-[10px] md:text-xs tracking-[0.15em] uppercase font-bold" data-ar="اكتشف المزيد" data-en="Discover">اكتشف المزيد</span>
+                            <span class="text-[10px] md:text-xs tracking-[0.15em] uppercase font-bold word-wrap-safe" data-ar="اكتشف المزيد" data-en="Discover">اكتشف المزيد</span>
                             <i class="fas fa-long-arrow-alt-left rtl:fa-long-arrow-alt-right rtl:hidden service-arrow"></i>
                             <i class="fas fa-long-arrow-alt-left ltr:hidden service-arrow"></i>
                         </div>
@@ -569,7 +625,7 @@
                         <h3 class="text-2xl md:text-3xl font-bold mb-3 md:mb-4 word-wrap-safe" data-ar="الشركات" data-en="Corporate">الشركات</h3>
                         <p class="text-gray-300 text-xs md:text-sm leading-relaxed lg:opacity-0 lg:group-hover:opacity-100 lg:transition-opacity lg:duration-500 lg:h-0 lg:group-hover:h-auto overflow-hidden word-wrap-safe" data-ar="فعاليات حصرية وبطولات مخصصة للشركات." data-en="Exclusive events and customized tournaments for companies.">فعاليات حصرية وبطولات مخصصة للشركات.</p>
                         <div class="flex items-center justify-between mt-4 md:mt-6 text-gold lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-[10px] md:text-xs tracking-[0.15em] uppercase font-bold" data-ar="اكتشف المزيد" data-en="Discover">اكتشف المزيد</span>
+                            <span class="text-[10px] md:text-xs tracking-[0.15em] uppercase font-bold word-wrap-safe" data-ar="اكتشف المزيد" data-en="Discover">اكتشف المزيد</span>
                             <i class="fas fa-long-arrow-alt-left rtl:fa-long-arrow-alt-right rtl:hidden service-arrow"></i>
                             <i class="fas fa-long-arrow-alt-left ltr:hidden service-arrow"></i>
                         </div>
@@ -585,13 +641,13 @@
 
         <div class="container mx-auto px-6 relative z-10">
             <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 md:mb-16 reveal gap-6">
-                <div class="text-center md:text-start">
-                    <h4 class="text-gold uppercase tracking-[0.2em] text-xs md:text-sm font-bold mb-4" data-ar="لحظات لا تنسى" data-en="UNFORGETTABLE MOMENTS">لحظات لا تنسى</h4>
+                <div class="text-center md:text-start text-start">
+                    <h4 class="text-gold uppercase tracking-[0.2em] text-xs md:text-sm font-bold mb-4 word-wrap-safe" data-ar="لحظات لا تنسى" data-en="UNFORGETTABLE MOMENTS">لحظات لا تنسى</h4>
                     <h2 class="fluid-subheading font-extrabold text-white mb-4 word-wrap-safe" data-ar="معرض الصور" data-en="Gallery">معرض الصور</h2>
                     <div class="w-16 md:w-20 h-[2px] bg-gold mx-auto md:mx-0"></div>
                 </div>
                 <div class="magnetic-wrap w-full md:w-auto">
-                    <button class="magnetic-btn btn-outline px-8 py-4 w-full md:w-auto uppercase tracking-widest text-xs md:text-sm transition-all duration-300 font-bold rounded-sm" data-ar="مشاهدة الكل" data-en="View All">مشاهدة الكل</button>
+                    <button class="magnetic-btn btn-outline px-8 py-4 w-full md:w-auto uppercase tracking-widest text-xs md:text-sm transition-all duration-300 font-bold rounded-sm whitespace-normal word-wrap-safe" data-ar="مشاهدة الكل" data-en="View All">مشاهدة الكل</button>
                 </div>
             </div>
 
@@ -627,7 +683,7 @@
     <!-- Affiliated Institutions Section -->
     <section class="section-spacing bg-dark-100">
         <div class="container mx-auto px-4 md:px-6 text-center">
-            <h4 class="text-gold uppercase tracking-[0.2em] text-xs md:text-sm font-bold mb-4 reveal" data-ar="شركاء النجاح" data-en="OUR PARTNERS">شركاء النجاح</h4>
+            <h4 class="text-gold uppercase tracking-[0.2em] text-xs md:text-sm font-bold mb-4 reveal word-wrap-safe" data-ar="شركاء النجاح" data-en="OUR PARTNERS">شركاء النجاح</h4>
             <h2 class="fluid-subheading font-extrabold text-white mb-16 md:mb-20 reveal reveal-delay-1 word-wrap-safe" data-ar="المؤسسات التابعة" data-en="Affiliated Institutions">المؤسسات التابعة</h2>
             
             <div class="flex flex-wrap justify-center gap-6 md:gap-12 lg:gap-16">
@@ -664,46 +720,9 @@
         <div class="container mx-auto px-6 relative z-10">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-12 mb-16">
                 
-                <!-- Contact Form -->
-                <div class="order-3 lg:order-none reveal reveal-delay-1 w-full">
-                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-6 md:mb-8" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h3>
-                    <form id="contact-form" class="space-y-4 md:space-y-6 w-full">
-                        <div>
-                            <input type="text" placeholder="الاسم" aria-label="Name" data-ar-placeholder="الاسم" data-en-placeholder="Name" required class="w-full bg-[#111] border border-white/10 rounded-md px-4 py-3 md:px-6 md:py-4 text-white focus:outline-none focus:border-gold transition-colors duration-300 placeholder-white/40 text-sm md:text-base lang-placeholder">
-                        </div>
-                        <div>
-                            <input type="email" placeholder="البريد الإلكتروني" aria-label="Email" data-ar-placeholder="البريد الإلكتروني" data-en-placeholder="Email" required class="w-full bg-[#111] border border-white/10 rounded-md px-4 py-3 md:px-6 md:py-4 text-white focus:outline-none focus:border-gold transition-colors duration-300 placeholder-white/40 text-sm md:text-base lang-placeholder">
-                        </div>
-                        <div>
-                            <textarea placeholder="رسالتك" aria-label="Message" data-ar-placeholder="رسالتك" data-en-placeholder="Message" rows="3" required class="w-full bg-[#111] border border-white/10 rounded-md px-4 py-3 md:px-6 md:py-4 text-white focus:outline-none focus:border-gold transition-colors duration-300 placeholder-white/40 resize-none text-sm md:text-base lang-placeholder"></textarea>
-                        </div>
-                        <div class="magnetic-wrap w-full mt-4">
-                            <button type="submit" class="magnetic-btn btn-cinematic px-6 py-4 w-full font-bold tracking-widest uppercase text-xs md:text-sm rounded-md" data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- Logo Center -->
-                <div class="text-center order-1 lg:order-none flex flex-col items-center justify-center reveal">
-                    <div class="magnetic-wrap w-auto">
-                        <a href="#" class="magnetic-btn inline-block mb-6 group">
-                            <h1 class="text-5xl md:text-6xl font-extrabold text-white tracking-[0.2em] uppercase transition-colors duration-500 drop-shadow-lg lg:group-hover:text-gold" data-ar="الخيل" data-en="AL KHAIL">الخيل</h1>
-                            <div class="text-gold text-[10px] md:text-xs tracking-[0.5em] uppercase mt-3 opacity-90 lg:group-hover:opacity-100 transition-opacity duration-500" data-ar="نادي الفروسية" data-en="Equestrian Club">نادي الفروسية</div>
-                        </a>
-                    </div>
-                    <p class="text-gray-400 mt-4 md:mt-6 max-w-sm leading-relaxed text-sm md:text-base font-light word-wrap-safe" data-ar="حيث تلتقي الأصالة بالفخامة في قلب الطبيعة، لتجربة فروسية تفوق التوقعات." data-en="Where heritage meets luxury in the heart of nature, for an equestrian experience that exceeds expectations.">حيث تلتقي الأصالة بالفخامة في قلب الطبيعة، لتجربة فروسية تفوق التوقعات.</p>
-                    
-                    <!-- Social -->
-                    <div class="flex items-center gap-4 md:gap-6 mt-8 md:mt-10">
-                        <div class="magnetic-wrap w-auto"><a href="#" aria-label="Instagram" class="magnetic-btn w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#111] border border-white/10 flex items-center justify-center text-white hover:border-gold hover:text-gold transition-colors duration-300"><i class="fab fa-instagram text-lg md:text-xl"></i></a></div>
-                        <div class="magnetic-wrap w-auto"><a href="#" aria-label="Twitter" class="magnetic-btn w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#111] border border-white/10 flex items-center justify-center text-white hover:border-gold hover:text-gold transition-colors duration-300"><i class="fab fa-twitter text-lg md:text-xl"></i></a></div>
-                        <div class="magnetic-wrap w-auto"><a href="#" aria-label="Snapchat" class="magnetic-btn w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#111] border border-white/10 flex items-center justify-center text-white hover:border-gold hover:text-gold transition-colors duration-300"><i class="fab fa-snapchat-ghost text-lg md:text-xl"></i></a></div>
-                    </div>
-                </div>
-
-                <!-- Contact Info -->
-                <div class="order-2 lg:order-none reveal reveal-delay-2 w-full">
-                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-6 md:mb-8" data-ar="معلومات الاتصال" data-en="Contact Info">معلومات الاتصال</h3>
+                <!-- Contact Info (Left in LTR, Right in RTL) -->
+                <div class="order-2 lg:order-1 reveal reveal-delay-2 w-full text-start">
+                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-6 md:mb-8 word-wrap-safe" data-ar="معلومات الاتصال" data-en="Contact Info">معلومات الاتصال</h3>
                     <ul class="space-y-4 md:space-y-6 text-gray-300 text-sm md:text-base font-light">
                         <li class="flex items-center gap-4 group">
                             <div class="w-10 h-10 rounded-full bg-[#111] border border-white/10 flex items-center justify-center lg:group-hover:border-gold transition-colors duration-300 flex-shrink-0">
@@ -731,7 +750,7 @@
                         </li>
                     </ul>
 
-                    <h4 class="text-white text-xs md:text-sm font-bold mt-10 md:mt-12 mb-4 md:mb-6 tracking-[0.1em] md:tracking-[0.2em]" data-ar="طرق الدفع المعتمدة" data-en="Payment Methods">طرق الدفع المعتمدة</h4>
+                    <h4 class="text-white text-xs md:text-sm font-bold mt-10 md:mt-12 mb-4 md:mb-6 tracking-[0.1em] md:tracking-[0.2em] word-wrap-safe" data-ar="طرق الدفع المعتمدة" data-en="Payment Methods">طرق الدفع المعتمدة</h4>
                     <div class="flex items-center gap-3 md:gap-4 text-2xl md:text-3xl text-white/40 flex-wrap">
                         <i class="fab fa-cc-visa hover:text-gold transition-colors duration-300 cursor-pointer" title="Visa"></i>
                         <i class="fab fa-cc-mastercard hover:text-gold transition-colors duration-300 cursor-pointer" title="MasterCard"></i>
@@ -739,6 +758,44 @@
                         <span class="text-xs md:text-sm font-bold border border-white/40 px-2 py-1 rounded hover:text-gold hover:border-gold transition-colors duration-300 cursor-pointer" title="Mada">mada</span>
                     </div>
                 </div>
+
+                <!-- Logo Center (Always Center) -->
+                <div class="text-center order-1 lg:order-2 flex flex-col items-center justify-center reveal">
+                    <div class="magnetic-wrap w-auto">
+                        <a href="#" class="magnetic-btn inline-block mb-6 group">
+                            <h1 class="text-5xl md:text-6xl font-extrabold text-white tracking-[0.2em] uppercase transition-colors duration-500 drop-shadow-lg lg:group-hover:text-gold word-wrap-safe" data-ar="الخيل" data-en="AL KHAIL">الخيل</h1>
+                            <div class="text-gold text-[10px] md:text-xs tracking-[0.5em] uppercase mt-3 opacity-90 lg:group-hover:opacity-100 transition-opacity duration-500 word-wrap-safe" data-ar="نادي الفروسية" data-en="Equestrian Club">نادي الفروسية</div>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mt-4 md:mt-6 max-w-sm leading-relaxed text-sm md:text-base font-light word-wrap-safe" data-ar="حيث تلتقي الأصالة بالفخامة في قلب الطبيعة، لتجربة فروسية تفوق التوقعات." data-en="Where heritage meets luxury in the heart of nature, for an equestrian experience that exceeds expectations.">حيث تلتقي الأصالة بالفخامة في قلب الطبيعة، لتجربة فروسية تفوق التوقعات.</p>
+                    
+                    <!-- Social -->
+                    <div class="flex items-center justify-center gap-4 md:gap-6 mt-8 md:mt-10">
+                        <div class="magnetic-wrap w-auto"><a href="#" aria-label="Instagram" class="magnetic-btn w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#111] border border-white/10 flex items-center justify-center text-white hover:border-gold hover:text-gold transition-colors duration-300"><i class="fab fa-instagram text-lg md:text-xl"></i></a></div>
+                        <div class="magnetic-wrap w-auto"><a href="#" aria-label="Twitter" class="magnetic-btn w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#111] border border-white/10 flex items-center justify-center text-white hover:border-gold hover:text-gold transition-colors duration-300"><i class="fab fa-twitter text-lg md:text-xl"></i></a></div>
+                        <div class="magnetic-wrap w-auto"><a href="#" aria-label="Snapchat" class="magnetic-btn w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#111] border border-white/10 flex items-center justify-center text-white hover:border-gold hover:text-gold transition-colors duration-300"><i class="fab fa-snapchat-ghost text-lg md:text-xl"></i></a></div>
+                    </div>
+                </div>
+
+                <!-- Contact Form (Right in LTR, Left in RTL) -->
+                <div class="order-3 lg:order-3 reveal reveal-delay-1 w-full text-start">
+                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-6 md:mb-8 word-wrap-safe" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h3>
+                    <form id="contact-form" class="space-y-4 md:space-y-6 w-full">
+                        <div>
+                            <input type="text" placeholder="الاسم" aria-label="Name" data-ar-placeholder="الاسم" data-en-placeholder="Name" required class="w-full bg-[#111] border border-white/10 rounded-md px-4 py-3 md:px-6 md:py-4 text-white focus:outline-none focus:border-gold transition-colors duration-300 placeholder-white/40 text-sm md:text-base lang-placeholder text-start">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="البريد الإلكتروني" aria-label="Email" data-ar-placeholder="البريد الإلكتروني" data-en-placeholder="Email" required class="w-full bg-[#111] border border-white/10 rounded-md px-4 py-3 md:px-6 md:py-4 text-white focus:outline-none focus:border-gold transition-colors duration-300 placeholder-white/40 text-sm md:text-base lang-placeholder text-start">
+                        </div>
+                        <div>
+                            <textarea placeholder="رسالتك" aria-label="Message" data-ar-placeholder="رسالتك" data-en-placeholder="Message" rows="3" required class="w-full bg-[#111] border border-white/10 rounded-md px-4 py-3 md:px-6 md:py-4 text-white focus:outline-none focus:border-gold transition-colors duration-300 placeholder-white/40 resize-none text-sm md:text-base lang-placeholder text-start"></textarea>
+                        </div>
+                        <div class="magnetic-wrap w-full mt-4">
+                            <button type="submit" class="magnetic-btn btn-cinematic px-6 py-4 w-full font-bold tracking-widest uppercase text-xs md:text-sm rounded-md whitespace-normal word-wrap-safe" data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</button>
+                        </div>
+                    </form>
+                </div>
+                
             </div>
             
             <div class="border-t border-white/10 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center text-xs md:text-sm text-gray-500 font-light gap-4 text-center md:text-start">
@@ -778,10 +835,12 @@
             const elementsWithTrans = document.querySelectorAll('[data-ar][data-en]');
             const placeholdersWithTrans = document.querySelectorAll('.lang-placeholder');
 
-            let currentLang = 'ar';
+            let currentLang = localStorage.getItem('siteLanguage') || 'ar';
 
             function updateLanguage(lang) {
                 currentLang = lang;
+                localStorage.setItem('siteLanguage', lang);
+                
                 htmlTag.setAttribute('lang', lang);
                 htmlTag.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
                 
@@ -818,6 +877,9 @@
                 const newLang = currentLang === 'ar' ? 'en' : 'ar';
                 updateLanguage(newLang);
             });
+
+            // Apply saved language on load
+            updateLanguage(currentLang);
 
             // --- 2. Magnetic Buttons (Desktop Only for Performance) ---
             const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
