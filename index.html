@@ -6,11 +6,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
     />
-    <title>نادي الخيل | Al Khail Club</title>
+    <title>نادي رامة للفروسية | Ramah Equestrian Club</title>
     <!-- Preconnect to domains for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link
@@ -69,6 +68,7 @@
         background-color: #0a0a0a;
         color: #ffffff;
       }
+
       html[lang="en"] body {
         font-family: "Montserrat", sans-serif;
       }
@@ -84,10 +84,14 @@
       /* Hero Specific Typography */
       .hero-title {
         font-size: clamp(3rem, 8vw, 8.5rem);
-        line-height: 0.95;
+        line-height: 1.2;
         max-width: 1100px;
         margin-left: auto;
         margin-right: auto;
+      }
+
+      .hero-title span {
+        color: #cdb260 !important;
       }
 
       html[dir="ltr"] .hero-title {
@@ -354,16 +358,25 @@
           width: 100%;
         }
       }
-      .mobile-delay-1 { transition-delay: 300ms; }
-      .mobile-delay-2 { transition-delay: 400ms; }
-      .mobile-delay-3 { transition-delay: 500ms; }
-      .mobile-delay-4 { transition-delay: 600ms; }
-      .mobile-delay-5 { transition-delay: 700ms; }
+      .mobile-delay-1 {
+        transition-delay: 300ms;
+      }
+      .mobile-delay-2 {
+        transition-delay: 400ms;
+      }
+      .mobile-delay-3 {
+        transition-delay: 500ms;
+      }
+      .mobile-delay-4 {
+        transition-delay: 600ms;
+      }
+      .mobile-delay-5 {
+        transition-delay: 700ms;
+      }
 
       .menu-bg-text {
         position: absolute;
         font-size: 20vw;
-        font-weight: 900;
         color: rgba(212, 175, 55, 0.03);
         z-index: -1;
         white-space: nowrap;
@@ -552,16 +565,16 @@
         transition: left 0.6s var(--ease-cinematic);
         z-index: 1;
       }
-        .btn-cinematic:hover::after {
-          left: 100%;
-        }
-        .btn-cinematic:hover {
-          background: #e5c158;
-          transform: translateY(-5px) scale(1.03);
-          box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
-          letter-spacing: 0.1em;
-        }
+      .btn-cinematic:hover::after {
+        left: 100%;
       }
+      .btn-cinematic:hover {
+        background: #e5c158;
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+        letter-spacing: 0.1em;
+      }
+
       .btn-outline {
         position: relative;
         overflow: hidden;
@@ -597,12 +610,14 @@
         position: fixed;
         inset: 0;
         z-index: 1000;
-        background-color: #0A0A0A;
+        background-color: #0a0a0a;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        transition: transform 0.9s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.8s ease;
+        transition:
+          transform 0.9s cubic-bezier(0.85, 0, 0.15, 1),
+          opacity 0.8s ease;
       }
       #splash-screen.hidden-splash {
         transform: translateY(-100%);
@@ -612,13 +627,23 @@
       .splash-spotlight {
         position: absolute;
         inset: 0;
-        background: radial-gradient(circle at center, rgba(212, 175, 55, 0.15) 0%, transparent 75%);
+        background: radial-gradient(
+          circle at center,
+          rgba(212, 175, 55, 0.15) 0%,
+          transparent 75%
+        );
         opacity: 0;
         animation: spotlightReveal 2.2s ease-out forwards;
       }
       @keyframes spotlightReveal {
-        0% { opacity: 0; transform: scale(0.8); }
-        100% { opacity: 1; transform: scale(1); }
+        0% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
       }
       .splash-logo-wrap {
         opacity: 0;
@@ -627,19 +652,31 @@
         text-align: center;
       }
       @keyframes logoReveal {
-        0% { opacity: 0; transform: scale(0.95); filter: blur(10px); }
-        100% { opacity: 1; transform: scale(1); filter: blur(0); }
+        0% {
+          opacity: 0;
+          transform: scale(0.95);
+          filter: blur(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+          filter: blur(0);
+        }
       }
       .splash-line {
         height: 1px;
         width: 0;
-        background: #D4AF37;
+        background: #d4af37;
         margin: 1.5rem auto;
         animation: lineExpand 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.8s forwards;
       }
       @keyframes lineExpand {
-        0% { width: 0; }
-        100% { width: 120px; }
+        0% {
+          width: 0;
+        }
+        100% {
+          width: 120px;
+        }
       }
       .splash-slogan {
         opacity: 0;
@@ -647,24 +684,40 @@
         animation: sloganReveal 1.2s ease-out 1.5s forwards;
       }
       @keyframes sloganReveal {
-        0% { opacity: 0; transform: translateY(15px); }
-        100% { opacity: 1; transform: translateY(0); }
+        0% {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
       .splash-particle {
         position: absolute;
         width: 2px;
         height: 2px;
-        background: #D4AF37;
+        background: #d4af37;
         border-radius: 50%;
         pointer-events: none;
         opacity: 0;
         animation: particleFloatSplash 2.5s ease-out infinite;
       }
       @keyframes particleFloatSplash {
-        0% { transform: translate(0, 0); opacity: 0; }
-        20% { opacity: 0.5; }
-        80% { opacity: 0.5; }
-        100% { transform: translate(var(--x), var(--y)); opacity: 0; }
+        0% {
+          transform: translate(0, 0);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.5;
+        }
+        80% {
+          opacity: 0.5;
+        }
+        100% {
+          transform: translate(var(--x), var(--y));
+          opacity: 0;
+        }
       }
     </style>
   </head>
@@ -676,48 +729,62 @@
       <div class="splash-spotlight"></div>
       <div id="splash-particles" class="absolute inset-0"></div>
       <div class="relative z-10 splash-logo-wrap px-6">
-        <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-[0.3em] uppercase" data-ar="الخيل" data-en="AL KHAIL">الخيل</h1>
+        <h1
+          class="text-4xl md:text-6xl text-white tracking-[0.3em] uppercase"
+          data-ar="رامة"
+          data-en="RAMAH"
+        >
+          رامة
+        </h1>
         <div class="splash-line"></div>
         <div class="splash-slogan">
-          <p class="text-gold text-[10px] md:text-xs tracking-[0.5em] uppercase font-bold" data-ar="نادي الفروسية الملكي" data-en="ROYAL EQUESTRIAN CLUB">نادي الفروسية الملكي</p>
+          <p
+            class="text-gold text-[10px] md:text-xs tracking-[0.5em] uppercase font-bold"
+            data-ar="نادي الفروسية الملكي"
+            data-en="ROYAL EQUESTRIAN CLUB"
+          >
+            نادي الفروسية الملكي
+          </p>
         </div>
       </div>
       <script>
-        (function() {
-          const splash = document.getElementById('splash-screen');
-          const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          
-          if (sessionStorage.getItem('splashShown') || isReduced) {
-            splash.style.display = 'none';
+        (function () {
+          const splash = document.getElementById("splash-screen");
+          const isReduced = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+
+          if (sessionStorage.getItem("splashShown") || isReduced) {
+            splash.style.display = "none";
             return;
           }
 
           // Initial lang sync for splash
-          const savedLang = localStorage.getItem('siteLanguage') || 'ar';
-          splash.querySelectorAll('[data-ar]').forEach(el => {
-            el.textContent = el.getAttribute('data-' + savedLang);
+          const savedLang = localStorage.getItem("siteLanguage") || "ar";
+          splash.querySelectorAll("[data-ar]").forEach((el) => {
+            el.textContent = el.getAttribute("data-" + savedLang);
           });
 
           // Particles generator
-          const container = document.getElementById('splash-particles');
-          for(let i=0; i<25; i++) {
-            const p = document.createElement('div');
-            p.className = 'splash-particle';
-            p.style.left = Math.random() * 100 + '%';
-            p.style.top = Math.random() * 100 + '%';
-            p.style.setProperty('--x', (Math.random() - 0.5) * 150 + 'px');
-            p.style.setProperty('--y', (Math.random() - 0.5) * 150 + 'px');
-            p.style.animationDelay = Math.random() * 2 + 's';
-            p.style.animationDuration = (2 + Math.random() * 2) + 's';
+          const container = document.getElementById("splash-particles");
+          for (let i = 0; i < 25; i++) {
+            const p = document.createElement("div");
+            p.className = "splash-particle";
+            p.style.left = Math.random() * 100 + "%";
+            p.style.top = Math.random() * 100 + "%";
+            p.style.setProperty("--x", (Math.random() - 0.5) * 150 + "px");
+            p.style.setProperty("--y", (Math.random() - 0.5) * 150 + "px");
+            p.style.animationDelay = Math.random() * 2 + "s";
+            p.style.animationDuration = 2 + Math.random() * 2 + "s";
             container.appendChild(p);
           }
 
           // Session persistence and cleanup
           const hideSplash = () => {
-            splash.classList.add('hidden-splash');
-            sessionStorage.setItem('splashShown', 'true');
-            setTimeout(() => { 
-              if(splash.parentNode) splash.parentNode.removeChild(splash); 
+            splash.classList.add("hidden-splash");
+            sessionStorage.setItem("splashShown", "true");
+            setTimeout(() => {
+              if (splash.parentNode) splash.parentNode.removeChild(splash);
             }, 1000);
           };
 
@@ -725,9 +792,9 @@
           setTimeout(hideSplash, 2100);
 
           // Fallback
-          window.addEventListener('load', () => {
+          window.addEventListener("load", () => {
             setTimeout(() => {
-              if (document.getElementById('splash-screen')) hideSplash();
+              if (document.getElementById("splash-screen")) hideSplash();
             }, 3000);
           });
         })();
@@ -758,11 +825,11 @@
         <div class="flex-shrink-0 lg:text-center lg:justify-self-center">
           <a href="#" class="inline-block group">
             <h1
-              class="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-extrabold text-white tracking-[0.2em] uppercase transition-colors duration-500 drop-shadow-md lg:group-hover:text-gold whitespace-nowrap"
-              data-ar="الخيل"
-              data-en="AL KHAIL"
+              class="text-xl sm:text-2xl lg:text-3xl xl:text-4xl text-white tracking-[0.2em] uppercase transition-colors duration-500 drop-shadow-md lg:group-hover:text-gold whitespace-nowrap"
+              data-ar="رامة"
+              data-en="RAMAH"
             >
-              الخيل
+              رامة
             </h1>
             <div
               class="text-gold text-[7px] sm:text-[8px] lg:text-[10px] tracking-[0.3em] uppercase mt-1 opacity-90 lg:group-hover:opacity-100 transition-opacity duration-500 whitespace-nowrap"
@@ -805,7 +872,7 @@
       id="overlay-menu"
       class="fixed inset-0 z-[60] flex flex-col justify-center items-center transform -translate-y-full transition-transform duration-700 ease-in-out bg-dark/95 backdrop-blur-xl"
     >
-      <div class="menu-bg-text" data-ar="الخيل" data-en="AL KHAIL">AL KHAIL</div>
+      <div class="menu-bg-text" data-ar="رامة" data-en="RAMAH">RAMAH</div>
       <button
         id="close-menu-btn"
         aria-label="Close Menu"
@@ -889,11 +956,12 @@
           أصالة، فخامة، شغف
         </h2>
         <h1
-          class="hero-title text-white font-extrabold mb-8 clip-text reveal-delay-1 drop-shadow-2xl word-wrap-safe mx-auto"
-          data-ar="تجربة فروسية<br>لا تُنسى"
-          data-en="An Unforgettable<br>Equestrian Experience"
+          class="hero-title text-white mb-8 clip-text reveal-delay-1 drop-shadow-2xl word-wrap-safe mx-auto"
+          data-ar="تجربة فروسية<br><span> لا تُنسى </span>"
+          data-en="<span>An Unforgettable</span><br>Equestrian Experience"
         >
-          تجربة فروسية<br />لا تُنسى
+          تجربة فروسية<br />
+          <span class="text-gold"> لا تُنسى </span>
         </h1>
         <p
           class="text-gray-300 text-base md:text-xl max-w-2xl mx-auto mb-12 clip-text reveal-delay-2 font-light leading-relaxed word-wrap-safe"
@@ -947,7 +1015,7 @@
       >
         <div class="text-center group w-full md:w-1/3">
           <div
-            class="text-5xl md:text-6xl font-extrabold text-gold mb-3 lg:group-hover:text-white transition-colors duration-500"
+            class="text-5xl md:text-6xl text-gold mb-3 lg:group-hover:text-white transition-colors duration-500"
           >
             <span class="counter" data-target="1500">0</span>+
           </div>
@@ -964,7 +1032,7 @@
         ></div>
         <div class="text-center group w-full md:w-1/3">
           <div
-            class="text-5xl md:text-6xl font-extrabold text-gold mb-3 lg:group-hover:text-white transition-colors duration-500"
+            class="text-5xl md:text-6xl text-gold mb-3 lg:group-hover:text-white transition-colors duration-500"
           >
             <span class="counter" data-target="320">0</span>+
           </div>
@@ -981,7 +1049,7 @@
         ></div>
         <div class="text-center group w-full md:w-1/3">
           <div
-            class="text-5xl md:text-6xl font-extrabold text-gold mb-3 lg:group-hover:text-white transition-colors duration-500"
+            class="text-5xl md:text-6xl text-gold mb-3 lg:group-hover:text-white transition-colors duration-500"
           >
             <span class="counter" data-target="850">0</span>+
           </div>
@@ -1034,7 +1102,7 @@
               <span class="w-12 h-[1px] bg-gold lg:hidden"></span>
             </h4>
             <h2
-              class="fluid-subheading font-extrabold text-white mb-8 word-wrap-safe"
+              class="fluid-subheading text-white mb-8 word-wrap-safe"
               data-ar="نبذة عنا"
               data-en="About Us"
             >
@@ -1042,10 +1110,10 @@
             </h2>
             <p
               class="text-gray-400 text-base md:text-lg leading-relaxed mb-6 font-light word-wrap-safe"
-              data-ar="نادي الخيل للفروسية ليس مجرد مكان لركوب الخيل، بل هو مجتمع متكامل يجمع عشاق الفروسية في بيئة سينمائية راقية. تأسس النادي لتقديم أعلى مستويات العناية بالخيل والفرسان على حد سواء."
-              data-en="Al Khail Equestrian Club is not just a place to ride horses, it is an integrated community that brings together equestrian enthusiasts in a refined cinematic environment. The club was founded to provide the highest levels of care."
+              data-ar="نادي رامة للفروسية ليس مجرد مكان لركوب الخيل، بل هو مجتمع متكامل يجمع عشاق الفروسية في بيئة سينمائية راقية. تأسس النادي لتقديم أعلى مستويات العناية بالخيل والفرسان على حد سواء."
+              data-en="Ramah Equestrian Club is not just a place to ride horses, it is an integrated community that brings together equestrian enthusiasts in a refined cinematic environment. The club was founded to provide the highest levels of care."
             >
-              نادي الخيل للفروسية ليس مجرد مكان لركوب الخيل، بل هو مجتمع متكامل
+              نادي رامة للفروسية ليس مجرد مكان لركوب الخيل، بل هو مجتمع متكامل
               يجمع عشاق الفروسية في بيئة سينمائية راقية. تأسس النادي لتقديم أعلى
               مستويات العناية بالخيل والفرسان على حد سواء.
             </p>
@@ -1091,7 +1159,7 @@
             ما نقدمه
           </h4>
           <h2
-            class="fluid-subheading font-extrabold text-white mb-6 word-wrap-safe"
+            class="fluid-subheading text-white mb-6 word-wrap-safe"
             data-ar="خدماتنا المميزة"
             data-en="Our Services"
           >
@@ -1109,7 +1177,10 @@
           >
             <img
               src="assets/images/gallery-2.jpeg"
-              onerror="this.onerror=null; this.src='assets/images/gallery-1.jpeg';"
+              onerror="
+                this.onerror = null;
+                this.src = 'assets/images/gallery-1.jpeg';
+              "
               alt="Training"
               loading="lazy"
               decoding="async"
@@ -1158,7 +1229,10 @@
           >
             <img
               src="assets/images/gallery-3.jpeg"
-              onerror="this.onerror=null; this.src='assets/images/gallery-1.jpeg';"
+              onerror="
+                this.onerror = null;
+                this.src = 'assets/images/gallery-1.jpeg';
+              "
               alt="Boarding"
               loading="lazy"
               decoding="async"
@@ -1207,7 +1281,10 @@
           >
             <img
               src="assets/images/gallery-4.jpeg"
-              onerror="this.onerror=null; this.src='assets/images/gallery-1.jpeg';"
+              onerror="
+                this.onerror = null;
+                this.src = 'assets/images/gallery-1.jpeg';
+              "
               alt="Entertainment"
               loading="lazy"
               decoding="async"
@@ -1256,7 +1333,10 @@
           >
             <img
               src="assets/images/gallery-5.jpeg"
-              onerror="this.onerror=null; this.src='assets/images/gallery-1.jpeg';"
+              onerror="
+                this.onerror = null;
+                this.src = 'assets/images/gallery-1.jpeg';
+              "
               alt="Corporate"
               loading="lazy"
               decoding="async"
@@ -1321,7 +1401,7 @@
               لحظات لا تنسى
             </h4>
             <h2
-              class="fluid-subheading font-extrabold text-white mb-4 word-wrap-safe"
+              class="fluid-subheading text-white mb-4 word-wrap-safe"
               data-ar="معرض الصور"
               data-en="Gallery"
             >
@@ -1406,7 +1486,10 @@
           >
             <img
               src="assets/images/gallery-4.jpeg"
-              onerror="this.onerror=null; this.src='assets/images/gallery-1.jpeg';"
+              onerror="
+                this.onerror = null;
+                this.src = 'assets/images/gallery-1.jpeg';
+              "
               loading="lazy"
               decoding="async"
               alt="Gallery 4"
@@ -1435,7 +1518,7 @@
           شركاء النجاح
         </h4>
         <h2
-          class="fluid-subheading font-extrabold text-white mb-16 md:mb-20 reveal reveal-delay-1 word-wrap-safe"
+          class="fluid-subheading text-white mb-16 md:mb-20 reveal reveal-delay-1 word-wrap-safe"
           data-ar="المؤسسات التابعة"
           data-en="Affiliated Institutions"
         >
@@ -1614,11 +1697,11 @@
             <div class="magnetic-wrap w-auto">
               <a href="#" class="magnetic-btn inline-block mb-6 group">
                 <h1
-                  class="text-5xl md:text-6xl font-extrabold text-white tracking-[0.2em] uppercase transition-colors duration-500 drop-shadow-lg lg:group-hover:text-gold word-wrap-safe"
-                  data-ar="الخيل"
-                  data-en="AL KHAIL"
+                  class="text-5xl md:text-6xl text-white tracking-[0.2em] uppercase transition-colors duration-500 drop-shadow-lg lg:group-hover:text-gold word-wrap-safe"
+                  data-ar="رامة"
+                  data-en="RAMAH"
                 >
-                  الخيل
+                  رامة
                 </h1>
                 <div
                   class="text-gold text-[10px] md:text-xs tracking-[0.5em] uppercase mt-3 opacity-90 lg:group-hover:opacity-100 transition-opacity duration-500 word-wrap-safe"
@@ -1731,13 +1814,6 @@
         <div
           class="border-t border-white/10 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center text-xs md:text-sm text-gray-500 font-light gap-4 text-center md:text-start"
         >
-          <p
-            class="word-wrap-safe"
-            data-ar="&copy; 2024 نادي الخيل للفروسية. جميع الحقوق محفوظة."
-            data-en="&copy; 2024 Al Khail Club. All rights reserved."
-          >
-            &copy; 2024 نادي الخيل للفروسية. جميع الحقوق محفوظة.
-          </p>
           <div class="flex gap-4 md:gap-6">
             <a
               href="#"
@@ -1899,7 +1975,10 @@
         }
 
         // --- 2.1 3D Tilt for Cards ---
-        if (!isTouchDevice && window.matchMedia("(min-width: 1024px)").matches) {
+        if (
+          !isTouchDevice &&
+          window.matchMedia("(min-width: 1024px)").matches
+        ) {
           const cards = document.querySelectorAll(".card-cinematic");
           cards.forEach((card) => {
             card.addEventListener("mousemove", (e) => {
