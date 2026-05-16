@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
   <head>
+    <script>
+      document.documentElement.classList.add("js-enabled");
+    </script>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
@@ -53,7 +56,7 @@
       /* Global Safety Rules */
       html,
       body {
-        overflow-x: hidden;
+        overflow-x: clip;
         width: 100%;
       }
       img {
@@ -176,7 +179,7 @@
       }
 
       /* Advanced Reveal Animations */
-      .reveal {
+      .js-enabled .reveal {
         opacity: 0;
         transform: translateY(40px);
         transition:
@@ -185,8 +188,8 @@
         will-change: opacity, transform;
       }
       .reveal.active {
-        opacity: 1;
-        transform: translateY(0);
+        opacity: 1 !important;
+        transform: translateY(0) !important;
       }
       @media (min-width: 768px) {
         .reveal-delay-1 {
@@ -200,41 +203,48 @@
         }
       }
 
-      .reveal-zoom {
+      .js-enabled .reveal-zoom {
         opacity: 0;
         transform: scale(0.95) translateY(30px);
         transition: all 1.2s var(--ease-cinematic);
         will-change: opacity, transform;
       }
       .reveal-zoom.active {
-        opacity: 1;
-        transform: scale(1) translateY(0);
+        opacity: 1 !important;
+        transform: scale(1) translateY(0) !important;
       }
 
-      .reveal-wipe {
+      .js-enabled .reveal-wipe {
+        -webkit-clip-path: inset(100% 0 0 0);
         clip-path: inset(100% 0 0 0);
-        transition: clip-path 1.5s var(--ease-cinematic);
+        transition:
+          -webkit-clip-path 1.5s var(--ease-cinematic),
+          clip-path 1.5s var(--ease-cinematic);
         will-change: clip-path;
       }
       .reveal-wipe.active {
-        clip-path: inset(0 0 0 0);
+        -webkit-clip-path: inset(0 0 0 0) !important;
+        clip-path: inset(0 0 0 0) !important;
       }
 
       /* Hero Text Clip Animation */
-      .clip-text {
+      .js-enabled .clip-text {
+        -webkit-clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%);
         clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%);
         opacity: 0;
         transform: translateY(30px);
         transition:
+          -webkit-clip-path 1.2s var(--ease-cinematic),
           clip-path 1.2s var(--ease-cinematic),
           transform 1.2s var(--ease-cinematic),
           opacity 1.2s var(--ease-cinematic);
         will-change: clip-path, transform, opacity;
       }
       .clip-text.active {
-        clip-path: polygon(0 -20%, 100% -20%, 100% 120%, 0 120%);
-        opacity: 1;
-        transform: translateY(0);
+        -webkit-clip-path: polygon(0 -20%, 100% -20%, 100% 120%, 0 120%) !important;
+        clip-path: polygon(0 -20%, 100% -20%, 100% 120%, 0 120%) !important;
+        opacity: 1 !important;
+        transform: translateY(0) !important;
       }
 
       /* Cinematic Hero Background Pan */
@@ -2073,71 +2083,139 @@
           item.addEventListener("click", closeMenu);
         });
 
-        // --- 5. Scroll Reveal & Counters (Single Observer) ---
-        const revealElements = document.querySelectorAll(
-          ".reveal, .reveal-zoom, .clip-text, .reveal-wipe",
-        );
-        const counters = document.querySelectorAll(".counter");
-        let countersAnimated = false;
+        // --- 5. Scroll Reveal & Counters ---
+        (function () {
+          const revealSelectors =
+            ".reveal, .reveal-zoom, .reveal-wipe, .clip-text";
+          const revealElements = Array.from(
+            document.querySelectorAll(revealSelectors),
+          );
+          const counters = document.querySelectorAll(".counter");
+          let countersAnimated = false;
+          let allRevealed = false;
 
-        // Reduce threshold on mobile for better triggering
-        const isMobile = window.innerWidth < 768;
-        const observerOptions = {
-          threshold: isMobile ? 0.05 : 0.1,
-          rootMargin: "0px 0px -50px 0px",
-        };
+          if (!revealElements.length) return;
 
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("active");
+          // Respect reduced motion
+          const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
 
-              // Counter animation
-              if (
-                entry.target.classList.contains("stat-card") &&
-                !countersAnimated
-              ) {
-                animateCounters();
-                countersAnimated = true;
-              }
+          function animateCounters() {
+            counters.forEach((counter) => {
+              const target = +counter.getAttribute("data-target");
+              let current = 0;
+              const updateCounter = () => {
+                current += (target - current) * 0.05;
+                if (Math.ceil(current) < target - 1) {
+                  counter.innerText = Math.ceil(current);
+                  requestAnimationFrame(updateCounter);
+                } else {
+                  counter.innerText = target;
+                }
+              };
+              updateCounter();
+            });
+          }
 
-              // Unobserve to save memory once revealed
-              observer.unobserve(entry.target);
+          const revealElement = (el) => {
+            if (el.classList.contains("active")) return;
+            el.classList.add("active");
+            if (el.classList.contains("stat-card") && !countersAnimated) {
+              animateCounters();
+              countersAnimated = true;
             }
-          });
-        }, observerOptions);
+          };
 
-        // Respect reduced motion
-        const prefersReducedMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
+          // Footer must always be visible
+          document.querySelectorAll("footer").forEach(revealElement);
 
-        if (!prefersReducedMotion) {
-          revealElements.forEach((el) => observer.observe(el));
-        } else {
-          // If reduced motion, set everything to active immediately
-          revealElements.forEach((el) => el.classList.add("active"));
-          animateCounters();
-        }
+          if (prefersReducedMotion) {
+            revealElements.forEach(revealElement);
+            return;
+          }
 
-        function animateCounters() {
-          counters.forEach((counter) => {
-            const target = +counter.getAttribute("data-target");
-            let current = 0;
-            const increment = target / 60; // linear fallback for simpler devices
+          const isInViewport = (el) => {
+            const rect = el.getBoundingClientRect();
+            const vh =
+              window.innerHeight || document.documentElement.clientHeight;
+            return rect.top <= vh + 120 && rect.bottom >= -50;
+          };
 
-            const updateCounter = () => {
-              current += (target - current) * 0.05; // ease-out
-              if (Math.ceil(current) < target - 1) {
-                counter.innerText = Math.ceil(current);
-                requestAnimationFrame(updateCounter);
-              } else {
-                counter.innerText = target;
+          // Check and reveal all currently-visible elements
+          const checkVisibleElements = () => {
+            if (allRevealed) return;
+            let remaining = 0;
+            revealElements.forEach((el) => {
+              if (!el.classList.contains("active")) {
+                if (isInViewport(el)) {
+                  revealElement(el);
+                } else {
+                  remaining++;
+                }
               }
-            };
-            updateCounter();
+            });
+            if (remaining === 0) {
+              allRevealed = true;
+              cleanup();
+            }
+          };
+
+          // Throttled scroll handler as secondary fallback
+          let scrollTicking = false;
+          const onScroll = () => {
+            if (!scrollTicking && !allRevealed) {
+              scrollTicking = true;
+              requestAnimationFrame(() => {
+                checkVisibleElements();
+                scrollTicking = false;
+              });
+            }
+          };
+
+          const cleanup = () => {
+            window.removeEventListener("scroll", onScroll);
+          };
+
+          // Always attach scroll listener as fallback (throttled, auto-cleans)
+          window.addEventListener("scroll", onScroll, { passive: true });
+
+          // Reveal elements already in viewport on DOMContentLoaded
+          checkVisibleElements();
+
+          // Try IntersectionObserver as primary mechanism
+          if ("IntersectionObserver" in window) {
+            try {
+              const observer = new IntersectionObserver(
+                (entries, obs) => {
+                  entries.forEach((entry) => {
+                    if (entry.isIntersecting || entry.intersectionRatio > 0) {
+                      revealElement(entry.target);
+                      obs.unobserve(entry.target);
+                    }
+                  });
+                },
+                {
+                  threshold: 0.01,
+                  rootMargin: "0px 0px 120px 0px",
+                },
+              );
+
+              revealElements.forEach((el) => {
+                if (!el.classList.contains("active")) {
+                  observer.observe(el);
+                }
+              });
+            } catch (error) {
+              console.warn("IO failed, using scroll fallback:", error);
+            }
+          }
+
+          // Also check on window load (images may shift layout)
+          window.addEventListener("load", () => {
+            checkVisibleElements();
           });
-        }
+        })();
 
         // --- 6. Lightbox ---
         const lightbox = document.getElementById("lightbox");
