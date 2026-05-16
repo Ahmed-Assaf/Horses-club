@@ -10,7 +10,7 @@
     <!-- Preconnect to domains for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
+
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link
@@ -289,19 +289,89 @@
         }
       }
 
-      /* Mobile Menu */
-      #mobile-menu {
-        backdrop-filter: blur(20px);
-        background-color: rgba(10, 10, 10, 0.98);
+      /* Overlay Menu Reveal */
+      #overlay-menu {
+        backdrop-filter: blur(25px);
+        background-color: rgba(10, 10, 10, 0.99);
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+        transition: clip-path 1.2s var(--ease-cinematic);
       }
+      #overlay-menu:not(.-translate-y-full) {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      }
+
       .mobile-item {
         opacity: 0;
-        transform: translateY(30px);
-        transition: all 0.6s var(--ease-cinematic);
+        transform: translateY(60px) skewY(5deg);
+        filter: blur(12px);
+        transition:
+          opacity 1s var(--ease-cinematic),
+          transform 1s var(--ease-cinematic),
+          filter 1s var(--ease-cinematic);
       }
-      #mobile-menu:not(.-translate-y-full) .mobile-item {
+      #overlay-menu:not(.-translate-y-full) .mobile-item {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) skewY(0deg);
+        filter: blur(0px);
+      }
+      .mobile-item::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: #d4af37;
+        transition: width 0.4s var(--ease-cinematic);
+      }
+      @media (min-width: 1024px) {
+        .mobile-item:hover {
+          color: #d4af37 !important;
+          transform: translateX(15px);
+          letter-spacing: 0.15em;
+        }
+        html[dir="rtl"] .mobile-item:hover {
+          transform: translateX(-15px);
+        }
+        .mobile-item::before {
+          content: "";
+          position: absolute;
+          inset: -5px -15px;
+          background: rgba(212, 175, 55, 0.1);
+          transform: scaleX(0);
+          transform-origin: right;
+          transition: transform 0.5s var(--ease-cinematic);
+          z-index: -1;
+          border-radius: 4px;
+        }
+        html[dir="ltr"] .mobile-item::before {
+          transform-origin: left;
+        }
+        .mobile-item:hover::before {
+          transform: scaleX(1);
+        }
+        .mobile-item:hover::after {
+          width: 100%;
+        }
+      }
+      .mobile-delay-1 { transition-delay: 300ms; }
+      .mobile-delay-2 { transition-delay: 400ms; }
+      .mobile-delay-3 { transition-delay: 500ms; }
+      .mobile-delay-4 { transition-delay: 600ms; }
+      .mobile-delay-5 { transition-delay: 700ms; }
+
+      .menu-bg-text {
+        position: absolute;
+        font-size: 20vw;
+        font-weight: 900;
+        color: rgba(212, 175, 55, 0.03);
+        z-index: -1;
+        white-space: nowrap;
+        pointer-events: none;
+        user-select: none;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) rotate(-5deg);
       }
 
       /* Cinematic Media Cards */
@@ -444,29 +514,52 @@
         overflow: hidden;
         background: #d4af37;
         color: #000;
+        transition: all 0.5s var(--ease-cinematic) !important;
+        z-index: 1;
+      }
+      .btn-cinematic::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at var(--x, 50%) var(--y, 50%),
+          rgba(255, 255, 255, 0.5) 0%,
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+        z-index: 2;
       }
       @media (min-width: 1024px) {
-        .btn-cinematic::after {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: -100%;
-          width: 100%;
-          height: 100%;
-          background: linear-gradient(
-            90deg,
-            transparent,
-            rgba(255, 255, 255, 0.4),
-            transparent
-          );
-          transition: left 0.6s var(--ease-cinematic);
+        .btn-cinematic:hover::before {
+          opacity: 1;
         }
+      }
+      .btn-cinematic::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        transition: left 0.6s var(--ease-cinematic);
+        z-index: 1;
+      }
         .btn-cinematic:hover::after {
           left: 100%;
         }
         .btn-cinematic:hover {
-          background: #fff;
-          box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+          background: #e5c158;
+          transform: translateY(-5px) scale(1.03);
+          box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+          letter-spacing: 0.1em;
         }
       }
       .btn-outline {
@@ -475,11 +568,16 @@
         border: 1px solid rgba(255, 255, 255, 0.3);
         color: #fff;
         backdrop-filter: blur(5px);
+        transition: all 0.5s var(--ease-cinematic) !important;
       }
       @media (min-width: 1024px) {
         .btn-outline:hover {
-          border-color: #fff;
-          background: rgba(255, 255, 255, 0.1);
+          background: #d4af37;
+          color: #000;
+          border-color: #d4af37;
+          transform: translateY(-5px) scale(1.03);
+          box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+          letter-spacing: 0.1em;
         }
       }
 
@@ -644,47 +742,16 @@
       >
         <!-- Left Column: Desktop Nav -->
         <div class="hidden lg:flex items-center justify-start overflow-visible">
-          <nav
-            class="hidden xl:flex items-center gap-2 2xl:gap-4 flex-nowrap"
-            id="main-nav"
-          >
-            <div class="magnetic-wrap w-auto">
-              <a
-                href="#"
-                class="nav-link w-24 2xl:w-32 text-center uppercase font-bold text-muted hover:text-white transition-colors duration-300 magnetic-btn"
-                data-ar="خدمات التدريب"
-                data-en="Training Services"
-                >خدمات التدريب</a
-              >
-            </div>
-            <div class="magnetic-wrap w-auto">
-              <a
-                href="#"
-                class="nav-link w-24 2xl:w-32 text-center uppercase font-bold text-muted hover:text-white transition-colors duration-300 magnetic-btn"
-                data-ar="خدمات الإيواء"
-                data-en="Boarding Services"
-                >خدمات الإيواء</a
-              >
-            </div>
-            <div class="magnetic-wrap w-auto">
-              <a
-                href="#"
-                class="nav-link w-24 2xl:w-32 text-center uppercase font-bold text-muted hover:text-white transition-colors duration-300 magnetic-btn"
-                data-ar="خدمات ترفيهية"
-                data-en="Entertainment Services"
-                >خدمات ترفيهية</a
-              >
-            </div>
-            <div class="magnetic-wrap w-auto">
-              <a
-                href="#"
-                class="nav-link w-28 2xl:w-36 text-center uppercase font-bold text-muted hover:text-white transition-colors duration-300 magnetic-btn"
-                data-ar="خدمات الشركات"
-                data-en="Corporate & School Services"
-                >خدمات الشركات</a
-              >
-            </div>
-          </nav>
+          <div class="magnetic-wrap w-auto">
+            <button
+              id="desktop-menu-btn"
+              class="nav-link text-center uppercase font-bold text-muted hover:text-white transition-colors duration-300 magnetic-btn"
+              data-ar="القائمة"
+              data-en="MENU"
+            >
+              القائمة
+            </button>
+          </div>
         </div>
 
         <!-- Center Column: Logo -->
@@ -733,11 +800,12 @@
       </div>
     </header>
 
-    <!-- Mobile Menu Modal -->
+    <!-- Overlay Menu Modal -->
     <div
-      id="mobile-menu"
-      class="fixed inset-0 z-[60] flex flex-col justify-center items-center transform -translate-y-full transition-transform duration-700 ease-in-out"
+      id="overlay-menu"
+      class="fixed inset-0 z-[60] flex flex-col justify-center items-center transform -translate-y-full transition-transform duration-700 ease-in-out bg-dark/95 backdrop-blur-xl"
     >
+      <div class="menu-bg-text" data-ar="الخيل" data-en="AL KHAIL">AL KHAIL</div>
       <button
         id="close-menu-btn"
         aria-label="Close Menu"
@@ -769,12 +837,13 @@
           data-en="Entertainment"
           >خدمات ترفيهية</a
         >
+
         <a
           href="#"
           class="mobile-item mobile-delay-4 text-white hover:text-gold transition-colors duration-300 word-wrap-safe break-words"
-          data-ar="خدمات الشركات"
-          data-en="Corporate Services"
-          >خدمات الشركات</a
+          data-ar="خدمات الشركات والمدارس"
+          data-en="Corporate & School Services"
+          >خدمات الشركات والمدارس</a
         >
       </nav>
     </div>
@@ -793,12 +862,15 @@
 
       <!-- Background -->
       <div class="absolute inset-0 w-full h-full bg-black">
-        <img
-          src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&q=80&w=2000"
-          alt="Hero Horse"
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
           class="w-full h-full object-cover hero-bg opacity-50"
-          fetchpriority="high"
-        />
+        >
+          <source src="assets/videos/hero.mp4" type="video/mp4" />
+        </video>
         <div
           class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent"
         ></div>
@@ -935,7 +1007,7 @@
           <div class="w-full lg:w-1/2 reveal-wipe">
             <div class="relative group mx-auto max-w-[500px] lg:max-w-none">
               <img
-                src="https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&q=80&w=1000"
+                src="assets/images/gallery-1.jpeg"
                 alt="About Us"
                 loading="lazy"
                 decoding="async"
@@ -1036,12 +1108,8 @@
             class="relative h-[450px] md:h-[550px] overflow-hidden group card-cinematic cursor-pointer reveal rounded-xl border border-white/5"
           >
             <img
-              src="https://images.unsplash.com/photo-1534068590799-09895a709fe6?auto=format&fit=crop&q=80&w=800"
-              onerror="
-                this.onerror = null;
-                this.src =
-                  'https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=800&q=80';
-              "
+              src="assets/images/gallery-2.jpeg"
+              onerror="this.onerror=null; this.src='assets/images/gallery-1.jpeg';"
               alt="Training"
               loading="lazy"
               decoding="async"
@@ -1089,12 +1157,8 @@
             class="relative h-[450px] md:h-[550px] overflow-hidden group card-cinematic cursor-pointer reveal reveal-delay-1 rounded-xl border border-white/5"
           >
             <img
-              src="https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?auto=format&fit=crop&q=80&w=800"
-              onerror="
-                this.onerror = null;
-                this.src =
-                  'https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=800&q=80';
-              "
+              src="assets/images/gallery-3.jpeg"
+              onerror="this.onerror=null; this.src='assets/images/gallery-1.jpeg';"
               alt="Boarding"
               loading="lazy"
               decoding="async"
@@ -1142,12 +1206,8 @@
             class="relative h-[450px] md:h-[550px] overflow-hidden group card-cinematic cursor-pointer reveal reveal-delay-2 rounded-xl border border-white/5"
           >
             <img
-              src="https://images.unsplash.com/photo-1598000424555-46a482d8c3bd?auto=format&fit=crop&q=80&w=800"
-              onerror="
-                this.onerror = null;
-                this.src =
-                  'https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=800&q=80';
-              "
+              src="assets/images/gallery-4.jpeg"
+              onerror="this.onerror=null; this.src='assets/images/gallery-1.jpeg';"
               alt="Entertainment"
               loading="lazy"
               decoding="async"
@@ -1195,12 +1255,8 @@
             class="relative h-[450px] md:h-[550px] overflow-hidden group card-cinematic cursor-pointer reveal reveal-delay-3 rounded-xl border border-white/5"
           >
             <img
-              src="https://images.unsplash.com/photo-1502476579899-28c0ccf26d9c?auto=format&fit=crop&q=80&w=800"
-              onerror="
-                this.onerror = null;
-                this.src =
-                  'https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=800&q=80';
-              "
+              src="assets/images/gallery-5.jpeg"
+              onerror="this.onerror=null; this.src='assets/images/gallery-1.jpeg';"
               alt="Corporate"
               loading="lazy"
               decoding="async"
@@ -1289,14 +1345,10 @@
         >
           <div
             class="gallery-item relative overflow-hidden cursor-pointer md:col-span-2 md:row-span-2 rounded-xl reveal-wipe"
-            onclick="
-              openLightbox(
-                'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&q=80&w=1200',
-              )
-            "
+            onclick="openLightbox('assets/images/gallery-1.jpeg')"
           >
             <img
-              src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&q=80&w=800"
+              src="assets/images/gallery-1.jpeg"
               loading="lazy"
               decoding="async"
               alt="Gallery 1"
@@ -1312,14 +1364,10 @@
           </div>
           <div
             class="gallery-item relative overflow-hidden cursor-pointer rounded-xl reveal-wipe reveal-delay-1"
-            onclick="
-              openLightbox(
-                'https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&q=80&w=1200',
-              )
-            "
+            onclick="openLightbox('assets/images/gallery-2.jpeg')"
           >
             <img
-              src="https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&q=80&w=800"
+              src="assets/images/gallery-2.jpeg"
               loading="lazy"
               decoding="async"
               alt="Gallery 2"
@@ -1335,14 +1383,10 @@
           </div>
           <div
             class="gallery-item relative overflow-hidden cursor-pointer rounded-xl reveal-wipe reveal-delay-2"
-            onclick="
-              openLightbox(
-                'https://images.unsplash.com/photo-1534068590799-09895a709fe6?auto=format&fit=crop&q=80&w=1200',
-              )
-            "
+            onclick="openLightbox('assets/images/gallery-3.jpeg')"
           >
             <img
-              src="https://images.unsplash.com/photo-1534068590799-09895a709fe6?auto=format&fit=crop&q=80&w=800"
+              src="assets/images/gallery-3.jpeg"
               loading="lazy"
               decoding="async"
               alt="Gallery 3"
@@ -1358,19 +1402,11 @@
           </div>
           <div
             class="gallery-item relative overflow-hidden cursor-pointer md:col-span-2 rounded-xl reveal-wipe reveal-delay-1"
-            onclick="
-              openLightbox(
-                'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1200&q=80',
-              )
-            "
+            onclick="openLightbox('assets/images/gallery-4.jpeg')"
           >
             <img
-              src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=80"
-              onerror="
-                this.onerror = null;
-                this.src =
-                  'https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?auto=format&fit=crop&q=80&w=800';
-              "
+              src="assets/images/gallery-4.jpeg"
+              onerror="this.onerror=null; this.src='assets/images/gallery-1.jpeg';"
               loading="lazy"
               decoding="async"
               alt="Gallery 4"
@@ -1844,13 +1880,41 @@
 
             wrap.addEventListener("mousemove", (e) => {
               const rect = wrap.getBoundingClientRect();
-              const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
-              const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
+              const x = (e.clientX - rect.left - rect.width / 2) * 0.3;
+              const y = (e.clientY - rect.top - rect.height / 2) * 0.3;
               btn.style.transform = `translate(${x}px, ${y}px)`;
+
+              // Spotlight Effect
+              const btnRect = btn.getBoundingClientRect();
+              const lx = e.clientX - btnRect.left;
+              const ly = e.clientY - btnRect.top;
+              btn.style.setProperty("--x", `${lx}px`);
+              btn.style.setProperty("--y", `${ly}px`);
             });
 
             wrap.addEventListener("mouseleave", () => {
               btn.style.transform = `translate(0px, 0px)`;
+            });
+          });
+        }
+
+        // --- 2.1 3D Tilt for Cards ---
+        if (!isTouchDevice && window.matchMedia("(min-width: 1024px)").matches) {
+          const cards = document.querySelectorAll(".card-cinematic");
+          cards.forEach((card) => {
+            card.addEventListener("mousemove", (e) => {
+              const rect = card.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+              const centerX = rect.width / 2;
+              const centerY = rect.height / 2;
+              const rotateX = (centerY - y) / 25;
+              const rotateY = (x - centerX) / 25;
+              card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px) scale(1.02)`;
+            });
+
+            card.addEventListener("mouseleave", () => {
+              card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)`;
             });
           });
         }
@@ -1905,26 +1969,29 @@
           { passive: true },
         );
 
-        // --- 4. Mobile Menu ---
+        // --- 4. Overlay Menu ---
+        const desktopMenuBtn = document.getElementById("desktop-menu-btn");
         const mobileMenuBtn = document.getElementById("mobile-menu-btn");
         const closeMenuBtn = document.getElementById("close-menu-btn");
-        const mobileMenu = document.getElementById("mobile-menu");
+        const overlayMenu = document.getElementById("overlay-menu");
 
-        mobileMenuBtn.addEventListener("click", () => {
-          mobileMenu.classList.remove("-translate-y-full");
+        const openMenu = () => {
+          overlayMenu.classList.remove("-translate-y-full");
           document.body.style.overflow = "hidden"; // prevent scroll
-        });
-        closeMenuBtn.addEventListener("click", () => {
-          mobileMenu.classList.add("-translate-y-full");
+        };
+
+        const closeMenu = () => {
+          overlayMenu.classList.add("-translate-y-full");
           document.body.style.overflow = "";
-        });
+        };
+
+        if (desktopMenuBtn) desktopMenuBtn.addEventListener("click", openMenu);
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener("click", openMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener("click", closeMenu);
 
         // Close menu on link click
         document.querySelectorAll(".mobile-item").forEach((item) => {
-          item.addEventListener("click", () => {
-            mobileMenu.classList.add("-translate-y-full");
-            document.body.style.overflow = "";
-          });
+          item.addEventListener("click", closeMenu);
         });
 
         // --- 5. Scroll Reveal & Counters (Single Observer) ---
